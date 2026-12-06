@@ -1,0 +1,508 @@
+[
+ {
+  "id": "pc3tab000000003",
+  "type": "tab",
+  "label": "PC3 · SCADA ISA-101 y MES ligero",
+  "disabled": false,
+  "info": "HMI de alto desempeño (ISA-101): recetas y lotes, órdenes del ERP, alarmas por prioridad, tendencias, históricos persistentes, OEE, fallas, mantenimiento y correos."
+ },
+ {
+  "id": "pc3brk0000000001",
+  "type": "mqtt-broker",
+  "name": "HiveMQ público",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "pc3base000000001",
+  "type": "ui-base",
+  "name": "Lácteos Fúquene · SCADA",
+  "path": "/dashboard",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "navigationStyle": "none",
+  "titleBarStyle": "hidden"
+ },
+ {
+  "id": "pc3theme00000003",
+  "type": "ui-theme",
+  "name": "SCADA ISA-101",
+  "colors": {
+   "surface": "#3a3f44",
+   "primary": "#3a3f44",
+   "bgPage": "#cfd2d5",
+   "groupBg": "#cfd2d5",
+   "groupOutline": "#cfd2d5"
+  },
+  "sizes": {
+   "density": "compact",
+   "pagePadding": "6px",
+   "groupGap": "6px",
+   "groupBorderRadius": "4px",
+   "widgetGap": "6px"
+  }
+ },
+ {
+  "id": "pc3page000000001",
+  "type": "ui-page",
+  "name": "SCADA",
+  "ui": "pc3base000000001",
+  "path": "/scada",
+  "icon": "mdi-factory",
+  "layout": "notebook",
+  "theme": "pc3theme00000003",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pc3group00000001",
+  "type": "ui-group",
+  "name": "SCADA",
+  "page": "pc3page000000001",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": false,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "pc3i1",
+  "type": "mqtt in",
+  "z": "pc3tab000000003",
+  "name": "/linea/estado",
+  "topic": "integramotion5/linea/estado",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc3brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 80,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3i2",
+  "type": "mqtt in",
+  "z": "pc3tab000000003",
+  "name": "/linea/inspeccion",
+  "topic": "integramotion5/linea/inspeccion",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc3brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 130,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3i3",
+  "type": "mqtt in",
+  "z": "pc3tab000000003",
+  "name": "/robot/estado",
+  "topic": "integramotion5/robot/estado",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc3brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 180,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3i4",
+  "type": "mqtt in",
+  "z": "pc3tab000000003",
+  "name": "/robot/done",
+  "topic": "integramotion5/robot/done",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc3brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 230,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3tick000000001",
+  "type": "inject",
+  "z": "pc3tab000000003",
+  "name": "Cada 1 s",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "1",
+  "topic": "tick",
+  "x": 150,
+  "y": 290,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3rst0000000001",
+  "type": "inject",
+  "z": "pc3tab000000003",
+  "name": "Restaurar al iniciar",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "2",
+  "payload": "",
+  "payloadType": "date",
+  "x": 160,
+  "y": 360,
+  "wires": [
+   [
+    "pc3fin0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3fin0000000001",
+  "type": "file in",
+  "z": "pc3tab000000003",
+  "name": "Leer histórico",
+  "filename": "historico_scada.json",
+  "filenameType": "str",
+  "format": "utf8",
+  "chunk": false,
+  "sendError": false,
+  "encoding": "utf8",
+  "allProps": false,
+  "x": 360,
+  "y": 360,
+  "wires": [
+   [
+    "pc3rjs0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3rjs0000000001",
+  "type": "function",
+  "z": "pc3tab000000003",
+  "name": "A objeto",
+  "func": "try { return { topic: 'restore', payload: JSON.parse(msg.payload) }; } catch (e) { return null; }",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 540,
+  "y": 360,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3cat0000000001",
+  "type": "catch",
+  "z": "pc3tab000000003",
+  "name": "Sin histórico previo",
+  "scope": [
+   "pc3fin0000000001"
+  ],
+  "uncaught": false,
+  "x": 380,
+  "y": 410,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "pc3mes0000000001",
+  "type": "function",
+  "z": "pc3tab000000003",
+  "name": "MES ligero",
+  "func": "// MES ligero del SCADA (portátil 3)\n// OEE de E16, recetas y lotes, órdenes del ERP, alarmas por prioridad, fallas,\n// mantenimiento por horas, históricos persistentes y correos.\n// Salidas: 1 pantalla · 2 orden a la línea · 3 orden al robot · 4 correo · 5 receta al PC 1 · 6 histórico a archivo\nconst CFG = {\n    IDEAL: 12,   // ciclo ideal del gemelo (pórtico NX). En planta con robot delta: 6 s\n    CORREO_ACTIVO: false,\n    DESTINO: \"\",\n    FALLA_AUTO: false,\n    FALLA_MEDIA_MIN: 8,\n    MANT_INTERVALO_H: 250,\n    MANT_AVISO: 0.8,\n    ACEL_H_POR_S: 0.15,\n    VACIADO_MAX_S: 240,  // espera máxima para que salgan las piezas del lote completo antes del STOP automático\n    META_OEE: 0.85,\n    RECETAS: {\n        1: { codigo: 'Q1', nombre: 'Q1 · Campesino 500 g', peso_min: 495, piezas_caja: 12, vida: 18 },\n        2: { codigo: 'Q2', nombre: 'Q2 · Doble crema 500 g', peso_min: 497, piezas_caja: 12, vida: 40 }\n    },\n    ORDENES: [\n        { id: 'OP-1025', receta: 2, cliente: 'Cadena (marca propia)', cantidad: 12, entregaMin: 40 },\n        { id: 'OP-1026', receta: 1, cliente: 'Exportación EE. UU.', cantidad: 18, entregaMin: 80 },\n        { id: 'OP-1027', receta: 2, cliente: 'Distribuidor regional', cantidad: 15, entregaMin: 120 }\n    ]\n};\nconst CAUSAS = ['Pérdida de vacío en el sellado', 'Resistencia de sellado fuera de temperatura', 'Atasco de película en el formado', 'Falla del servo de avance del molde'];\nconst now = Date.now();\nconst out = [null, null, null, null, null, null];\nlet s = context.get('s');\n\nfunction nuevoTurno(prev) {\n    return {\n        plan: 0, oper: 0, last: null, base: null, turno: null, kpiHist: [], ev: [], insp: [], causas: {}, pesos: [],\n        falla: null, fallas: [], mttr: [], ciclos: 0, lastSample: 0, cmdLinea: null, cmdRobot: null,\n        d: prev ? prev.d : null, lastMsg: prev ? prev.lastMsg : 0, robot: prev ? prev.robot : null, lastRob: prev ? prev.lastRob : 0,\n        mant: prev ? prev.mant : { h: 180, aviso: false, orden: false, ultimo: null },\n        lotes: prev ? prev.lotes : [], alarmHist: prev ? prev.alarmHist : [], alarmas: prev ? prev.alarmas : {},\n        ordenes: prev ? prev.ordenes : CFG.ORDENES.map(o => Object.assign({}, o, { entrega: now + o.entregaMin * 60000, hechas: 0, estado: 'Pendiente' })),\n        nextLote: prev ? prev.nextLote : 1, prep: prev ? prev.prep : null, histTurnos: prev ? prev.histTurnos : [], dirty: true\n    };\n}\nif (!s) s = nuevoTurno(null);\n\nconst ev = (sis, tipo, txt) => { s.ev.unshift({ t: now, sis, tipo, txt }); s.ev = s.ev.slice(0, 150); s.dirty = true; };\nconst hhmm = t => new Date(t).toLocaleTimeString('es-CO', { hour12: false });\nconst pct = v => v === null || v === undefined ? '—' : (v * 100).toFixed(1) + ' %';\nconst codLote = (rec, n) => 'B-' + ((CFG.RECETAS[rec] || {}).codigo || 'Q?') + '-' + String(n || 0).padStart(4, '0');\nfunction correo(asunto, cuerpo) {\n    if (!CFG.CORREO_ACTIVO || String(CFG.DESTINO).indexOf('@') < 0) { ev('MES', 'info', 'Correo preparado (envío desactivado): ' + asunto); return; }\n    out[3] = { to: CFG.DESTINO, topic: asunto, payload: cuerpo };\n    ev('MES', 'info', 'Correo enviado: ' + asunto);\n}\nconst caja = (t, filas) => '<h3 style=\"font-family:Segoe UI,Arial;color:#222;margin:16px 0 6px\">' + t + '</h3><table style=\"border-collapse:collapse;font-family:Segoe UI,Arial;font-size:13px\">' +\n    filas.map(f => '<tr><td style=\"border:1px solid #bbb;padding:4px 10px;background:#f2f2f2\">' + f[0] + '</td><td style=\"border:1px solid #bbb;padding:4px 10px\"><b>' + f[1] + '</b></td></tr>').join('') + '</table>';\nconst plantilla = (titulo, html) => '<div style=\"font-family:Segoe UI,Arial;color:#222\"><div style=\"background:#3a3f44;color:#fff;padding:12px 16px\"><b>Lácteos Fúquene · Línea E16</b><br><span style=\"font-size:13px\">' + titulo + '</span></div>' + html +\n    '<p style=\"font-size:11px;color:#777;margin-top:18px\">Generado por el MES ligero del SCADA (IntegraMotion). En la planta real se integra con SAP Business One por API.</p></div>';\n\n// Restaurar históricos guardados\nif (msg.topic === 'restore' && msg.payload && typeof msg.payload === 'object') {\n    const h = msg.payload;\n    ['lotes', 'alarmHist', 'histTurnos'].forEach(k => { if (Array.isArray(h[k])) s[k] = h[k]; });\n    if (h.mant) s.mant = h.mant;\n    if (h.nextLote) s.nextLote = h.nextLote;\n    if (Array.isArray(h.ordenes)) s.ordenes = h.ordenes.map(o => (o.hechas ? o : Object.assign(o, { entrega: now + (o.entregaMin || 30) * 60000, avisada: false })));\n    ev('MES', 'info', 'Históricos restaurados (' + s.lotes.length + ' lotes, ' + s.alarmHist.length + ' alarmas)');\n}\n\nconst T = msg.topic || '';\nif (T === 'integramotion5/linea/estado' && msg.payload && typeof msg.payload === 'object') {\n    const d = msg.payload, p = s.d;\n    if (p) {\n        if (d.Auto && !p.Auto) ev('NX', 'ok', 'Línea en marcha');\n        if (!d.Auto && p.Auto) ev('NX', 'warn', s.falla ? 'Línea detenida por falla' : 'Línea detenida');\n    }\n    {\n        const abierto = s.lotes.find(l => l.estado === 'En producción');\n        // Los tags llegan del PLC uno por uno: solo se abre el lote cuando receta, lote y objetivo coinciden con lo enviado\n        const sn = s.sent, esperando = sn && now - sn.t < 15000 && (d.Recipe_Active !== sn.receta || d.Batch_Active !== sn.lote || d.Batch_Target !== sn.objetivo);\n        if (d.Batch_Active && d.Batch_Target > 0 && CFG.RECETAS[d.Recipe_Active] && !esperando && codLote(d.Recipe_Active, d.Batch_Active) !== s.ignorar && !s.lotes.some(l => l.codigo === codLote(d.Recipe_Active, d.Batch_Active))) {\n            const prevL = s.lotes.find(l => l.estado === 'En producción');\n            if (prevL) { prevL.estado = 'Cerrado'; prevL.fin = now; }\n            s.lotes.unshift({ codigo: codLote(d.Recipe_Active, d.Batch_Active), receta: d.Recipe_Active, objetivo: d.Batch_Target, inicio: now, fin: null, ok: 0, rej: 0, cargadas: 0, estado: 'En producción', orden: sn && sn.lote === d.Batch_Active ? sn.orden : '', repo: !!(sn && sn.lote === d.Batch_Active && sn.repo) });\n            s.lotes = s.lotes.slice(0, 100);\n            ev('MES', 'ok', 'Lote ' + codLote(d.Recipe_Active, d.Batch_Active) + ' cargado en el PLC (' + d.Batch_Target + ' u)');\n            s.sent = null;\n        }\n        // PLC sin lote (reinicio): cerrar el que estuviera abierto\n        if (!d.Batch_Active && !d.Batch_Target && abierto) { abierto.estado = 'Cerrado'; abierto.fin = now; }\n        if (p && d.Batch_Done && !p.Batch_Done) { s.doneAt = now; ev('MES', 'info', 'Lote ' + codLote(d.Recipe_Active, d.Batch_Active) + ' completo: vaciando la línea'); }\n        if (!d.Batch_Done) s.doneAt = null;\n        // Lote completo: cuando las piezas cargadas ya salieron de E18 (máximo VACIADO_MAX_S, por si se pierde una pieza), parar la línea sola\n        if (d.Auto && d.Batch_Done && s.doneAt && !s.autoStop) {\n            const lt = s.lotes.find(l => l.estado === 'En producción');\n            const salieron = lt ? (d.Batch_OK || 0) + (lt.rej || 0) >= (d.Batch_Pick || 0) : false;\n            if (salieron || now - s.doneAt > CFG.VACIADO_MAX_S * 1000) {\n                out[1] = { payload: 'stop' }; s.cmdLinea = { c: 'STOP (lote completo)', t: now }; s.autoStop = true;\n                if (lt) { lt.ok = d.Batch_OK || 0; lt.cargadas = d.Batch_Pick || 0; lt.estado = 'Cerrado'; lt.fin = now; s.dirty = true; }\n                ev('NX', 'info', 'Lote completo y línea vacía: STOP automático. Cargue el siguiente lote.');\n            }\n        }\n        if (!d.Auto) s.autoStop = false;\n    }\n    if (d.Auto && !s.turno) { s.turno = now; s.base = { ok: d.Count_OK || 0, rej: d.Count_Reject || 0, pick: d.Count_Pick || 0 }; ev('MES', 'ok', 'Inicio de turno'); }\n    const lot = s.lotes.find(l => l.estado === 'En producción');\n    if (lot) { lot.ok = d.Batch_OK || 0; lot.cargadas = d.Batch_Pick || 0; if (d.Batch_Target) lot.objetivo = d.Batch_Target; }\n    s.d = d; s.lastMsg = now;\n}\nif (T === 'integramotion5/linea/inspeccion' && msg.payload && typeof msg.payload === 'object') {\n    const r = msg.payload;\n    s.insp.unshift(Object.assign({ t: now }, r)); s.insp = s.insp.slice(0, 40);\n    if (typeof r.peso === 'number') { s.pesos.push({ t: now, p: r.peso, m: r.minimo || 495 }); s.pesos = s.pesos.slice(-400); }\n    if (r.resultado === 'Rechazada') {\n        s.causas[r.causa] = (s.causas[r.causa] || 0) + 1;\n        const lot = s.lotes.find(l => l.estado === 'En producción'); if (lot) lot.rej += 1;\n        ev('E18', 'warn', 'Pieza ' + r.pieza + ' rechazada: ' + String(r.causa).toLowerCase() + ' (' + r.peso + ' g)');\n    }\n}\nif (T === 'integramotion5/robot/estado' && msg.payload && typeof msg.payload === 'object') {\n    const r = msg.payload, p = s.robot || {};\n    if (r.Puerta_Abierta && !p.Puerta_Abierta) ev('ABB', 'alarm', 'Puerta de la celda abierta');\n    if (!r.Puerta_Abierta && p.Puerta_Abierta) ev('ABB', 'ok', 'Puerta de la celda cerrada · rearme local en el PC 2');\n    s.robot = r; s.lastRob = now;\n}\nif (T === 'integramotion5/robot/done') { s.ciclos += 1; s.lastRob = now; }\n\nif (T === 'ui') {\n    const a = msg.payload && msg.payload.a, v = msg.payload && msg.payload.v;\n    const d = s.d || {};\n    if (a === 'linea_start') {\n        if (s.falla) ev('MES', 'warn', 'Arranque bloqueado: falla activa en E16');\n        else if (s.robot && s.robot.Puerta_Abierta) ev('MES', 'warn', 'Arranque bloqueado: puerta de la celda abierta');\n        else if (!d.Batch_Target) ev('MES', 'warn', 'Arranque bloqueado: no hay lote cargado');\n        else if (d.Batch_Done) ev('MES', 'warn', 'Arranque bloqueado: el lote está completo. Prepare y cargue el siguiente lote');\n        else { out[1] = { payload: 'start' }; s.cmdLinea = { c: 'START', t: now }; ev('NX', 'info', 'START línea enviado'); }\n    }\n    if (a === 'linea_stop') { out[1] = { payload: 'stop' }; s.cmdLinea = { c: 'STOP', t: now }; ev('NX', 'info', 'STOP línea enviado'); }\n    if (a === 'rechazo') { out[1] = { payload: 'reject' }; ev('E18', 'info', 'Rechazo de prueba solicitado'); }\n    if (a === 'robot_start') { out[2] = { payload: 'start' }; s.cmdRobot = { c: 'START', t: now }; ev('ABB', 'info', 'START robot enviado'); }\n    if (a === 'robot_stop') { out[2] = { payload: 'stop' }; s.cmdRobot = { c: 'STOP', t: now }; ev('ABB', 'info', 'STOP robot enviado'); }\n    if (a === 'preparar') {\n        const o = s.ordenes.find(x => x.id === v);\n        if (o) { s.prep = { orden: o.id, receta: o.receta, objetivo: Math.max(1, o.cantidad - (o.hechas || 0)), lote: s.nextLote, repo: s.lotes.some(l => l.orden === o.id) }; ev('MES', 'info', 'Orden ' + o.id + ' preparada como ' + codLote(o.receta, s.nextLote)); }\n    }\n    if (a === 'preparar_libre' && v && CFG.RECETAS[v.receta]) { s.prep = { orden: '', receta: Number(v.receta), objetivo: Math.max(1, Number(v.objetivo) || 10), lote: s.nextLote }; }\n    if (a === 'cargar' && s.prep) {\n        if (d.Auto) ev('MES', 'warn', 'Carga de receta bloqueada: detenga la línea para el cambio de lote');\n        else if (s.mant.orden) ev('MES', 'warn', 'Carga de lote bloqueada: mantenimiento preventivo de E16 vencido. Realícelo primero');\n        else {\n            const r = CFG.RECETAS[s.prep.receta];\n            out[4] = { payload: { id: now, receta: s.prep.receta, lote: s.prep.lote, objetivo: s.prep.objetivo, peso_min: r.peso_min, piezas_caja: r.piezas_caja, vida: r.vida } };\n            s.sent = Object.assign({ t: now }, s.prep); s.prep = null; s.ignorar = null;\n            s.nextLote += 1; s.dirty = true;\n            ev('MES', 'info', 'Receta ' + r.codigo + ' y lote ' + codLote(s.sent.receta, s.sent.lote) + ' enviados al PLC');\n        }\n    }\n    if (a === 'ack' && s.alarmas[v]) { s.alarmas[v].ack = now; ev('MES', 'info', 'Alarma reconocida: ' + s.alarmas[v].txt); }\n    if (a === 'ack_todas') Object.values(s.alarmas).forEach(x => { if (!x.ack) x.ack = now; });\n    if (a === 'falla') s.forzarFalla = true;\n    if (a === 'reset_falla' && s.falla) {\n        const dur = (now - s.falla.t) / 1000;\n        s.mttr.push(dur); s.fallas.push(Object.assign({}, s.falla, { fin: now, dur }));\n        ev('E16', 'ok', 'Falla resuelta: ' + s.falla.causa + ' (' + Math.round(dur) + ' s)');\n        correo('Falla resuelta en E16 · ' + hhmm(now), plantilla('Falla resuelta', caja('Detalle', [['Causa', s.falla.causa], ['Inicio', hhmm(s.falla.t)], ['Fin', hhmm(now)], ['Duración', Math.round(dur) + ' s']])));\n        s.falla = null; ev('E16', 'info', 'Falla resuelta. Pulse START para reanudar');\n    }\n    if (a === 'mant_ok' && d.Auto) ev('E16', 'warn', 'Mantenimiento bloqueado: detenga la línea (STOP) antes de intervenir E16');\n    if (a === 'mant_ok' && !d.Auto) {\n        ev('E16', 'ok', 'Mantenimiento realizado a las ' + s.mant.h.toFixed(0) + ' h');\n        correo('Mantenimiento realizado en E16', plantilla('Cierre de orden de mantenimiento', caja('Detalle', [['Equipo', 'E16 · Termoformadora'], ['Horas al intervenir', s.mant.h.toFixed(0) + ' h']])));\n        s.mant = { h: 0, aviso: false, orden: false, ultimo: now };\n        ev('E16', 'info', 'E16 lista. Pulse START para reanudar');\n    }\n    if (a === 'mant_mas') s.mant.h += 25;\n    if (a === 'reset') { s = nuevoTurno(s); ev('MES', 'info', 'Turno reiniciado'); }\n    if (a === 'reset_todo') {\n        const keep = { d: s.d, lastMsg: s.lastMsg, robot: s.robot, lastRob: s.lastRob };\n        s = Object.assign(nuevoTurno(null), keep); s.nextLote = 1;\n        // No volver a registrar el lote que el PLC tenía antes del reinicio\n        s.ignorar = keep.d && keep.d.Batch_Active ? codLote(keep.d.Recipe_Active, keep.d.Batch_Active) : null;\n        // Vaciar también el lote del PLC (receta 0, lote 0, objetivo 0); el PLC solo lo acepta con la línea detenida\n        if (keep.d && keep.d.Auto) ev('MES', 'warn', 'Detenga la línea y repita el reinicio para vaciar el lote del PLC');\n        else s.sent = { receta: 0, lote: 0, objetivo: 0, t: now }, out[4] = { payload: { id: now, receta: 0, lote: 0, objetivo: 0, peso_min: 495, piezas_caja: 12, vida: 0 } };\n        ev('MES', 'info', 'Reinicio completo (modo pruebas): lotes, órdenes, alarmas, históricos y mantenimiento en cero');\n    }\n    if (a === 'cerrar') s.cerrar = true;\n}\n\n// Reloj\nconst d = s.d || {};\nconst online = now - s.lastMsg < 5000;\nconst robOnline = now - s.lastRob < 6000;\nconst enMarcha = !!(d.Auto && online);\nif (T === 'tick' && s.turno && s.last) {\n    const dt = (now - s.last) / 1000;\n    if (dt > 0 && dt < 5) {\n        s.plan += dt;\n        if (enMarcha) {\n            // El vaciado de un lote completo cuenta como cambio de lote (pérdida de disponibilidad), no de velocidad\n            if (!d.Batch_Done) s.oper += dt;\n            if (d.E16_Run || d.E16_Seal) s.mant.h += dt * CFG.ACEL_H_POR_S;\n            if (CFG.FALLA_AUTO && !s.falla && Math.random() < dt / (CFG.FALLA_MEDIA_MIN * 60)) s.forzarFalla = true;\n        }\n    }\n}\nif (T === 'tick') s.last = now;\n\nif (s.forzarFalla && !s.falla) {\n    s.falla = { t: now, causa: CAUSAS[Math.floor(Math.random() * CAUSAS.length)], equipo: 'E16' };\n    out[1] = { payload: 'stop' }; s.cmdLinea = { c: 'STOP (falla)', t: now };\n    ev('E16', 'alarm', 'FALLA: ' + s.falla.causa + ' · línea detenida');\n    correo('FALLA en E16 · ' + s.falla.causa, plantilla('Reporte de falla · orden de mantenimiento correctivo', caja('Falla', [['Equipo', 'E16 · Termoformadora (cuello de botella)'], ['Causa', s.falla.causa], ['Hora', hhmm(now)], ['Lote afectado', d.Batch_Active ? codLote(d.Recipe_Active, d.Batch_Active) : '—']])));\n}\ns.forzarFalla = false;\n\nif (!s.mant.aviso && s.mant.h >= CFG.MANT_INTERVALO_H * CFG.MANT_AVISO) {\n    s.mant.aviso = true; ev('E16', 'warn', 'Mantenimiento próximo (' + s.mant.h.toFixed(0) + ' h): solicitud de repuestos');\n    correo('Solicitud de repuestos · mantenimiento preventivo E16', plantilla('Solicitud de compra al ERP', caja('Solicitud', [['Equipo', 'E16 · Termoformadora'], ['Horas', s.mant.h.toFixed(0) + ' de ' + CFG.MANT_INTERVALO_H + ' h'], ['Repuestos', 'Kit de sellos de vacío y resistencia de sellado']])));\n}\nif (!s.mant.orden && s.mant.h >= CFG.MANT_INTERVALO_H) {\n    s.mant.orden = true; ev('E16', 'alarm', 'Mantenimiento preventivo vencido: orden emitida');\n    correo('Orden de mantenimiento preventivo · E16', plantilla('Orden de mantenimiento preventivo', caja('Orden', [['Equipo', 'E16 · Termoformadora'], ['Horas', s.mant.h.toFixed(0) + ' h'], ['Acción', 'Programar la parada al cierre del lote en curso']])));\n}\n\n// KPI\nconst b = s.base || { ok: d.Count_OK || 0, rej: d.Count_Reject || 0, pick: d.Count_Pick || 0 };\nconst ok = Math.max(0, (d.Count_OK || 0) - b.ok), rej = Math.max(0, (d.Count_Reject || 0) - b.rej), pick = Math.max(0, (d.Count_Pick || 0) - b.pick);\nconst disp = s.plan > 0 ? Math.min(1, s.oper / s.plan) : 0;\nconst rend = s.oper > 0 ? Math.min(1, pick * CFG.IDEAL / s.oper) : 0;\nconst cal = ok + rej > 0 ? ok / (ok + rej) : null;\nconst oee = disp * rend * (cal === null ? 1 : cal);\nconst ph = s.plan > 60 ? ok / (s.plan / 3600) : 0;\nconst ciclo = pick > 0 ? s.oper / pick : null;\nconst mttr = s.mttr.length ? s.mttr.reduce((x, y) => x + y, 0) / s.mttr.length : null;\nconst perd = { posibles: Math.floor(s.plan / CFG.IDEAL), paros: Math.round((s.plan - s.oper) / CFG.IDEAL), velocidad: Math.max(0, Math.round(s.oper / CFG.IDEAL) - pick), rechazos: rej, buenas: ok };\nif (s.turno && now - s.lastSample >= 10000) {\n    s.kpiHist.push({ t: now, oee, disp, rend, cal: cal === null ? 1 : cal, ok, plan: Math.floor(s.plan / CFG.IDEAL) });\n    s.kpiHist = s.kpiHist.slice(-180); s.lastSample = now;\n}\n\n// Órdenes del ERP: avance con los lotes asociados\ns.ordenes.forEach(o => {\n    o.hechas = s.lotes.filter(l => l.orden === o.id).reduce((x, l) => x + (l.ok || 0), 0);\n    const falta = Math.max(0, o.cantidad - o.hechas);\n    const rate = ph > 0 ? ph / 3600 : 1 / (CFG.IDEAL * 1.6);\n    o.eta = falta ? now + (falta / rate + (s.falla ? 300 : 0)) * 1000 : null;\n    o.estado = falta === 0 ? 'Terminada' : s.lotes.some(l => l.orden === o.id && l.estado === 'En producción') ? (s.falla ? 'Detenida por falla' : 'En producción') : o.hechas ? 'Parcial' : 'Pendiente';\n    const tarde = !!(o.eta && o.eta > o.entrega);\n    if (tarde && !o.avisada && o.estado !== 'Pendiente') {\n        o.avisada = true; ev('ERP', 'warn', 'Orden ' + o.id + ' en riesgo: termina ' + hhmm(o.eta) + ', entrega ' + hhmm(o.entrega));\n        correo('Aviso a Ventas · orden ' + o.id + ' en riesgo', plantilla('Aviso de capacidad para Ventas', caja('Orden', [['Orden', o.id], ['Producto', CFG.RECETAS[o.receta].nombre], ['Cliente', o.cliente], ['Avance', o.hechas + ' de ' + o.cantidad], ['Fin estimado', hhmm(o.eta)], ['Entrega comprometida', hhmm(o.entrega)]])));\n    }\n    if (!tarde) o.avisada = false;\n    o.tarde = tarde;\n});\n\n// Alarmas (prioridad 1 crítica, 2 alta, 3 media)\nconst cond = {\n    PLC: [!online && !!s.lastMsg, 1, 'Sin comunicación con el PLC (PC 1)'],\n    FALLA: [!!s.falla, 1, 'Falla en E16: ' + (s.falla ? s.falla.causa : '')],\n    PUERTA: [!!(s.robot && s.robot.Puerta_Abierta), 1, 'Puerta de la celda robotizada abierta'],\n    ROBOT: [!robOnline && !!s.lastRob, 2, 'Sin comunicación con la celda ABB (PC 2)'],\n    MANT_V: [!!s.mant.orden, 2, 'Mantenimiento preventivo de E16 vencido'],\n    RECH: [s.insp.length >= 10 && s.insp.slice(0, 10).filter(x => x.resultado === 'Rechazada').length >= 3, 2, 'Rechazo alto en E18 (≥ 30 % de las últimas 10 piezas)'],\n    MANT_P: [!!s.mant.aviso && !s.mant.orden, 3, 'Mantenimiento de E16 próximo (80 %)'],\n    LOTE: [!!d.Batch_Done, 3, 'Lote completo: la línea se detiene sola al vaciarse; cargue el siguiente lote'],\n    SINLOTE: [online && !d.Batch_Target, 3, 'No hay lote cargado en el PLC']\n};\nObject.keys(cond).forEach(k => {\n    const [act, prio, txt] = cond[k];\n    if (act && !s.alarmas[k]) { s.alarmas[k] = { id: k, prio, txt, t: now, ack: null }; s.dirty = true; }\n    if (act && s.alarmas[k]) s.alarmas[k].txt = txt;\n    if (!act && s.alarmas[k]) { s.alarmHist.unshift(Object.assign({}, s.alarmas[k], { fin: now })); s.alarmHist = s.alarmHist.slice(0, 200); delete s.alarmas[k]; s.dirty = true; }\n});\n\n// Reporte de turno\nif (s.cerrar) {\n    s.cerrar = false;\n    const causas = Object.keys(s.causas).map(k => [k, s.causas[k]]);\n    const lotesT = s.lotes.filter(l => !l.fin || l.fin >= (s.turno || 0));\n    const html = caja('Indicadores del turno', [['Duración', Math.round(s.plan / 60) + ' min'], ['OEE', pct(oee)], ['Disponibilidad', pct(disp)], ['Rendimiento', pct(rend)], ['Calidad', pct(cal)]]) +\n        caja('Producción', [['Conformes', ok], ['Rechazadas', rej], ['Cargadas por el robot', pick], ['Piezas por hora', Math.round(ph)]]) +\n        caja('Lotes del turno', lotesT.length ? lotesT.map(l => [l.codigo + (l.repo ? ' (reposición)' : ''), l.ok + ' conformes · ' + l.rej + ' rechazos · ' + l.estado]) : [['Sin lotes', '—']]) +\n        caja('Rechazos por causa', causas.length ? causas : [['Sin rechazos', '—']]) +\n        caja('Paros y mantenimiento', [['Fallas', s.fallas.length], ['MTTR', mttr === null ? '—' : Math.round(mttr) + ' s'], ['Horas de E16', s.mant.h.toFixed(0) + ' de ' + CFG.MANT_INTERVALO_H + ' h']]);\n    correo('Reporte de turno · Línea E16 · ' + new Date(now).toLocaleDateString('es-CO'), plantilla('Reporte de cierre de turno', html));\n    s.histTurnos.unshift({ inicio: s.turno, fin: now, oee, disp, rend, cal, ok, rej, lotes: lotesT.length });\n    s.histTurnos = s.histTurnos.slice(0, 50);\n    ev('MES', 'ok', 'Turno cerrado y reporte generado');\n}\n\n// Guardar históricos cada 30 s si hubo cambios\nif (T === 'tick' && s.dirty && now - (s.lastSave || 0) > 30000) {\n    out[5] = { payload: JSON.stringify({ guardado: now, lotes: s.lotes, alarmHist: s.alarmHist, histTurnos: s.histTurnos, mant: s.mant, nextLote: s.nextLote, ordenes: s.ordenes }) };\n    s.lastSave = now; s.dirty = false;\n}\n\ncontext.set('s', s);\nconst prepR = s.prep ? CFG.RECETAS[s.prep.receta] : null;\nout[0] = {\n    payload: {\n        d, online, robOnline, robot: s.robot || {}, ciclos: s.ciclos, turno: s.turno, plan: s.plan, oper: s.oper, now,\n        kpi: { disp, rend, cal, oee, ok, rej, pick, ph, ciclo, ideal: CFG.IDEAL, meta: CFG.META_OEE, mttr }, perd,\n        kpiHist: s.kpiHist, ev: s.ev.slice(0, 60), insp: s.insp, causas: s.causas, pesos: s.pesos,\n        falla: s.falla, nFallas: s.fallas.length,\n        mant: { h: s.mant.h, intervalo: CFG.MANT_INTERVALO_H, aviso: s.mant.aviso, orden: s.mant.orden },\n        alarmas: Object.values(s.alarmas).sort((x, y) => x.prio - y.prio || y.t - x.t), alarmHist: s.alarmHist.slice(0, 60),\n        recetas: CFG.RECETAS, ordenes: s.ordenes, lotes: s.lotes.slice(0, 30), histTurnos: s.histTurnos,\n        prep: s.prep ? Object.assign({}, s.prep, prepR, { codigo: codLote(s.prep.receta, s.prep.lote) }) : null,\n        loteActual: d.Batch_Target ? { codigo: codLote(d.Recipe_Active, d.Batch_Active), receta: CFG.RECETAS[d.Recipe_Active] || null, objetivo: d.Batch_Target, cargadas: d.Batch_Pick || 0, ok: d.Batch_OK || 0, done: !!d.Batch_Done, peso_min: d.Peso_Min, vida: d.Vida_Util, caja: d.Piezas_Caja } : null,\n        cmdLinea: s.cmdLinea, cmdRobot: s.cmdRobot, correo: CFG.CORREO_ACTIVO\n    }\n};\nreturn out;\n",
+  "outputs": 6,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 440,
+  "y": 180,
+  "wires": [
+   [
+    "pc3tpl0000000001"
+   ],
+   [
+    "pc3ol00000000001",
+    "pc3dbg1"
+   ],
+   [
+    "pc3or00000000001",
+    "pc3dbg2"
+   ],
+   [
+    "pc3mail0000000001"
+   ],
+   [
+    "pc3orc0000000001",
+    "pc3dbg3"
+   ],
+   [
+    "pc3fout000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3tpl0000000001",
+  "type": "ui-template",
+  "z": "pc3tab000000003",
+  "group": "pc3group00000001",
+  "page": "",
+  "ui": "",
+  "name": "Pantalla SCADA ISA-101",
+  "order": 1,
+  "width": "12",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"hp\">\n    <!-- Encabezado: estado global siempre visible -->\n    <header class=\"hd\">\n      <div class=\"id\"><b>Línea E16 · Quesos 500 g</b><span>Lácteos Fúquene · IntegraMotion</span></div>\n      <nav class=\"nav\"><button v-for=\"t in tabs\" :key=\"t.id\" :class=\"{ on: tab === t.id }\" @click=\"tab = t.id\">{{ t.txt }}<i v-if=\"t.id === 'al' && P.alarmas && P.alarmas.length\" class=\"cnt\">{{ P.alarmas.length }}</i></button></nav>\n      <div class=\"st\">\n        <div><small>Comunicación</small><b>{{ P.online ? 'PLC OK' : 'PLC SIN DATOS' }} · {{ P.robOnline ? 'ABB OK' : 'ABB SIN DATOS' }}</b></div>\n        <div><small>Línea</small><b :class=\"['chip', d.Auto ? 'run' : 'stp']\">{{ d.Auto ? 'EN MARCHA' : 'DETENIDA' }}</b></div>\n        <div><small>Lote</small><b>{{ L ? L.codigo : '—' }}</b></div>\n        <div><small>Turno</small><b class=\"mono\">{{ dur(P.plan) }}</b></div>\n      </div>\n    </header>\n    <!-- Banda de alarmas: solo color cuando hay algo anormal -->\n    <div class=\"band\" v-if=\"top\">\n      <span :class=\"['pr', 'p' + top.prio]\">{{ top.prio }}</span><b>{{ top.txt }}</b><span class=\"mut\">desde {{ hora(top.t) }}</span>\n      <span class=\"sp\"></span><span class=\"mut\">{{ P.alarmas.length }} activa(s)</span><button class=\"lnk\" @click=\"tab = 'al'\">Ver alarmas</button>\n    </div>\n    <div class=\"band ok\" v-else>Sin alarmas activas</div>\n\n    <!-- NIVEL 1 · RESUMEN -->\n    <section v-if=\"tab === 'res'\">\n      <div class=\"g4\">\n        <div class=\"pn\" v-for=\"k in kpis\" :key=\"k.n\">\n          <div class=\"pt\">{{ k.n }}</div>\n          <div class=\"big\">{{ k.txt }}</div>\n          <div class=\"bar\"><div class=\"rng\" :style=\"{ left: k.lo + '%', width: (100 - k.lo) + '%' }\"></div><div class=\"tgt\" :style=\"{ left: k.meta + '%' }\"></div><div :class=\"['ptr', { bad: k.bad }]\" :style=\"{ left: Math.min(100, Math.max(0, k.v)) + '%' }\"></div></div>\n          <div class=\"ft\" v-if=\"k.sub\">{{ k.sub }}</div>\n        </div>\n      </div>\n      <div class=\"pn\">\n        <div class=\"pt\">Línea · vista general</div>\n        <svg viewBox=\"0 0 1100 170\" class=\"syn\">\n          <g v-for=\"e in equipos\" :key=\"e.id\">\n            <rect :x=\"e.x\" y=\"40\" :width=\"e.w\" height=\"70\" rx=\"3\" :class=\"['eq', e.cls]\"/>\n            <text :x=\"e.x + e.w / 2\" y=\"64\" class=\"t1\">{{ e.id }}</text>\n            <text :x=\"e.x + e.w / 2\" y=\"82\" class=\"t2\">{{ e.nom }}</text>\n            <text :x=\"e.x + e.w / 2\" y=\"100\" :class=\"['t3', e.cls]\">{{ e.est }}</text>\n            <g v-if=\"e.cls === 'a1' || e.cls === 'a2'\"><polygon :points=\"tri(e.x + e.w - 14, 30)\" :class=\"e.cls\"/><text :x=\"e.x + e.w - 14\" y=\"40\" class=\"tri\">{{ e.cls === 'a1' ? 1 : 2 }}</text></g>\n          </g>\n          <line v-for=\"(e, i) in equipos.slice(0, -1)\" :key=\"'l' + i\" :x1=\"e.x + e.w\" y1=\"75\" :x2=\"equipos[i + 1].x\" y2=\"75\" :class=\"['fl', { on: d.Auto }]\"/>\n          <g v-for=\"s in sens\" :key=\"s.id\"><rect :x=\"s.x - 6\" y=\"122\" width=\"12\" height=\"12\" :class=\"['sn', { on: s.on }]\"/><text :x=\"s.x\" y=\"150\" class=\"t2\">{{ s.id }}</text></g>\n        </svg>\n      </div>\n      <div class=\"g3\">\n        <div class=\"pn\">\n          <div class=\"pt\">Lote en producción</div>\n          <template v-if=\"L\">\n            <div class=\"row\"><b class=\"lg\">{{ L.codigo }}</b><span class=\"mut\">{{ L.receta ? L.receta.nombre : '' }}</span></div>\n            <div class=\"bar wide\"><div class=\"fill\" :style=\"{ width: Math.min(100, L.cargadas / L.objetivo * 100) + '%' }\"></div></div>\n            <div class=\"ft\">{{ L.cargadas }} de {{ L.objetivo }} cargadas · {{ L.ok }} conformes {{ L.done ? '· COMPLETO, vaciando línea' : '' }}</div>\n          </template>\n          <div v-else class=\"mut\">No hay lote cargado. Ir a «Lotes y recetas».</div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Producción del turno</div>\n          <div class=\"kv\"><span>Conformes</span><b>{{ k.ok }}</b><span>Rechazadas</span><b>{{ k.rej }}</b><span>Piezas/hora</span><b>{{ Math.round(k.ph) }}</b><span>Ciclo real</span><b>{{ k.ciclo ? k.ciclo.toFixed(1) + ' s' : '—' }}</b></div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Mando</div>\n          <div class=\"cmd\"><button @click=\"ui('linea_start')\">START línea NX</button><button @click=\"ui('linea_stop')\">STOP línea NX</button></div>\n          <div class=\"cmd\"><button @click=\"ui('robot_start')\">START robot ABB</button><button @click=\"ui('robot_stop')\">STOP robot ABB</button></div>\n          <div class=\"ft\">Línea: <b :class=\"d.Auto ? 'okt' : ''\">{{ d.Auto ? 'EN MARCHA' : 'DETENIDA' }}</b> · Robot: {{ robTxt }}</div>\n        </div>\n      </div>\n    </section>\n\n    <!-- NIVEL 2 · LÍNEA -->\n    <section v-if=\"tab === 'lin'\">\n      <div class=\"g3\">\n        <div class=\"pn\">\n          <div class=\"pt\">Línea NX · PLC</div>\n          <div class=\"kv\"><span>Modo</span><b :class=\"d.Auto ? 'okt' : ''\">{{ d.Auto ? 'AUTOMÁTICO' : 'DETENIDA' }}</b><span>Último comando</span><b>{{ P.cmdLinea ? P.cmdLinea.c + ' ' + hora(P.cmdLinea.t) : '—' }}</b>\n            <span>Celda (G1)</span><b class=\"mono\">{{ etapa('R', 9) }}</b><span>Termoformadora (G2)</span><b class=\"mono\">{{ etapa('S', 4) }}</b><span>Inspección (G3)</span><b class=\"mono\">{{ etapa('I', 5) }}</b></div>\n          <div class=\"cmd\"><button @click=\"ui('linea_start')\">START línea</button><button @click=\"ui('linea_stop')\">STOP línea</button></div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Celda ABB IRB 360</div>\n          <div class=\"kv\"><span>Estado</span><b>{{ robTxt }}</b><span>En punto final</span><b>{{ rb.En_Punto_Fin ? 'SÍ' : 'NO' }}</b><span>Puerta</span><b :class=\"{ a1t: rb.Puerta_Abierta }\">{{ rb.Puerta_Abierta ? 'ABIERTA' : 'CERRADA' }}</b><span>Ciclos</span><b>{{ P.ciclos || 0 }}</b><span>Último comando</span><b>{{ P.cmdRobot ? P.cmdRobot.c + ' ' + hora(P.cmdRobot.t) : '—' }}</b></div>\n          <div class=\"cmd\"><button @click=\"ui('robot_start')\">START robot</button><button @click=\"ui('robot_stop')\">STOP robot</button></div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">E16 · Termoformadora</div>\n          <div class=\"kv\"><span>Estado</span><b :class=\"{ a1t: P.falla }\">{{ P.falla ? 'FALLA' : (d.S2 || d.S3 ? 'SELLANDO' : d.S1 || d.S4 ? 'AVANZA' : 'REPOSO') }}</b><span>Horas de máquina</span><b>{{ mant.h.toFixed(0) }} / {{ mant.intervalo }} h</b><span>Fallas en el turno</span><b>{{ P.nFallas || 0 }}</b><span>MTTR</span><b>{{ k.mttr ? Math.round(k.mttr) + ' s' : '—' }}</b></div>\n          <div class=\"bar wide\"><div class=\"fill\" :style=\"{ width: Math.min(100, mant.h / mant.intervalo * 100) + '%' }\"></div><div class=\"tgt\" style=\"left:80%\"></div></div>\n          <div class=\"cmd\"><button @click=\"ui('falla')\" :disabled=\"!!P.falla\">Simular falla</button><button @click=\"ui('reset_falla')\" :disabled=\"!P.falla\">Resetear falla</button></div>\n          <div class=\"cmd\"><button @click=\"ui('mant_ok')\" :disabled=\"!!d.Auto\" :title=\"d.Auto ? 'Detenga la línea primero' : ''\">Mantenimiento realizado</button><button @click=\"ui('mant_mas')\">+25 h (demo)</button></div>\n        </div>\n      </div>\n      <div class=\"g2\">\n        <div class=\"pn\">\n          <div class=\"pt\">E18 · Inspección <span class=\"mut\">mínimo vigente {{ minimo }} g</span></div>\n          <div class=\"kv\"><span>Última pieza</span><b>{{ ult ? ult.peso + ' g · ' + ult.resultado : '—' }}</b><span>Causa</span><b>{{ ult && ult.causa ? ult.causa : '—' }}</b><span>Calidad del turno</span><b>{{ pct(k.cal) }}</b></div>\n          <div class=\"cmd\"><button @click=\"ui('rechazo')\">Forzar rechazo (prueba)</button></div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Peso por pieza · últimas 60</div>\n          <svg viewBox=\"0 0 520 150\" class=\"ch\"><line x1=\"30\" :y1=\"yp(minimo)\" x2=\"510\" :y2=\"yp(minimo)\" class=\"lim\"/>\n            <polyline :points=\"pesoLine\" class=\"tr\"/><circle v-for=\"(p, i) in pesoBad\" :key=\"i\" :cx=\"p.x\" :cy=\"p.y\" r=\"3.5\" class=\"badpt\"/>\n            <text x=\"26\" :y=\"yp(minimo) + 4\" class=\"ax\">{{ minimo }}</text><text x=\"26\" :y=\"yp(530) + 4\" class=\"ax\">530</text><text x=\"26\" :y=\"yp(480) + 4\" class=\"ax\">480</text></svg>\n        </div>\n      </div>\n    </section>\n\n    <!-- LOTES Y RECETAS -->\n    <section v-if=\"tab === 'lot'\">\n      <div class=\"g2\">\n        <div class=\"pn\">\n          <div class=\"pt\">Órdenes de producción (ERP)</div>\n          <table class=\"tb\"><thead><tr><th>Orden</th><th>Producto</th><th>Cliente</th><th>Avance</th><th>Fin estimado</th><th>Entrega</th><th></th></tr></thead>\n            <tbody><tr v-for=\"o in P.ordenes\" :key=\"o.id\"><td class=\"mono\">{{ o.id }}</td><td>{{ (P.recetas[o.receta] || {}).codigo }}</td><td>{{ o.cliente }}</td>\n              <td>{{ o.hechas }}/{{ o.cantidad }} <span v-if=\"o.tarde && o.estado !== 'Terminada'\" class=\"pr p2\">EN RIESGO</span><span v-else class=\"mut\">{{ o.estado }}</span></td>\n              <td class=\"mono\">{{ o.eta ? hora(o.eta) : '—' }}</td><td class=\"mono\">{{ hora(o.entrega) }}</td>\n              <td><button class=\"sm\" :disabled=\"o.estado === 'Terminada'\" @click=\"ui('preparar', o.id)\">Preparar</button></td></tr></tbody></table>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Recetas maestras</div>\n          <table class=\"tb\"><thead><tr><th>Receta</th><th>Peso mín.</th><th>Piezas/caja</th><th>Vida útil</th></tr></thead>\n            <tbody><tr v-for=\"(r, id) in P.recetas\" :key=\"id\"><td>{{ r.nombre }}</td><td>{{ r.peso_min }} g</td><td>{{ r.piezas_caja }}</td><td>{{ r.vida }} días</td></tr></tbody></table>\n          <div class=\"pt\" style=\"margin-top:12px\">Lote preparado</div>\n          <template v-if=\"P.prep\">\n            <div class=\"kv\"><span>Lote</span><b>{{ P.prep.codigo }}</b><span>Receta</span><b>{{ P.prep.nombre }}</b><span>Cantidad</span><b>{{ P.prep.objetivo }} u</b><span>Orden</span><b>{{ P.prep.orden || 'Libre' }}{{ P.prep.repo ? ' · reposición' : '' }}</b></div>\n            <div class=\"cmd\"><button @click=\"ui('cargar')\" :disabled=\"!!d.Auto\">Cargar receta y lote en el PLC</button></div>\n            <div class=\"ft\" v-if=\"d.Auto\">Línea en marcha: deténgala para cambiar de lote.</div>\n          </template>\n          <div v-else class=\"mut\">Use «Preparar» en una orden.</div>\n        </div>\n      </div>\n      <div class=\"pn\">\n        <div class=\"pt\">Historial de lotes</div>\n        <table class=\"tb\"><thead><tr><th>Lote</th><th>Orden</th><th>Inicio</th><th>Fin</th><th>Objetivo</th><th>Cargadas</th><th>Conformes</th><th>Rechazos</th><th>Estado</th></tr></thead>\n          <tbody><tr v-for=\"l in P.lotes\" :key=\"l.codigo + l.inicio\"><td class=\"mono\">{{ l.codigo }}</td><td class=\"mono\">{{ l.orden || '—' }}<span v-if=\"l.repo\" class=\"mut\"> · reposición</span></td><td class=\"mono\">{{ hora(l.inicio) }}</td><td class=\"mono\">{{ l.fin ? hora(l.fin) : '—' }}</td>\n            <td>{{ l.objetivo }}</td><td>{{ l.cargadas }}</td><td>{{ l.ok }}</td><td>{{ l.rej }}</td><td>{{ l.estado }}</td></tr>\n            <tr v-if=\"!(P.lotes || []).length\"><td colspan=\"9\" class=\"mut\">Sin lotes registrados.</td></tr></tbody></table>\n      </div>\n    </section>\n\n    <!-- TENDENCIAS E HISTÓRICOS -->\n    <section v-if=\"tab === 'ten'\">\n      <div class=\"g2\">\n        <div class=\"pn\">\n          <div class=\"pt\">OEE y factores</div>\n          <svg viewBox=\"0 0 520 170\" class=\"ch\"><line x1=\"30\" :y1=\"yk(k.meta)\" x2=\"510\" :y2=\"yk(k.meta)\" class=\"lim\"/>\n            <polyline :points=\"kLine('disp')\" class=\"tr2\"/><polyline :points=\"kLine('rend')\" class=\"tr3\"/><polyline :points=\"kLine('cal')\" class=\"tr4\"/><polyline :points=\"kLine('oee')\" class=\"tr\"/>\n            <text x=\"26\" :y=\"yk(1) + 4\" class=\"ax\">100</text><text x=\"26\" :y=\"yk(0) + 4\" class=\"ax\">0</text></svg>\n          <div class=\"lg2\"><span class=\"k k1\"></span>OEE <span class=\"k k2\"></span>Disponibilidad <span class=\"k k3\"></span>Rendimiento <span class=\"k k4\"></span>Calidad</div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Pérdidas del turno (piezas a {{ k.ideal }} s)</div>\n          <svg viewBox=\"0 0 520 170\" class=\"ch\"><g v-for=\"(w, i) in fall\" :key=\"w.n\"><rect :x=\"30 + i * 98\" :y=\"w.y\" width=\"60\" :height=\"Math.max(1, w.h)\" :class=\"w.c\"/><text :x=\"60 + i * 98\" :y=\"w.y - 5\" class=\"vl\">{{ w.v }}</text><text :x=\"60 + i * 98\" y=\"164\" class=\"ax c\">{{ w.n }}</text></g></svg>\n        </div>\n      </div>\n      <div class=\"g2\">\n        <div class=\"pn\">\n          <div class=\"pt\">Histórico de turnos</div>\n          <table class=\"tb\"><thead><tr><th>Inicio</th><th>Fin</th><th>OEE</th><th>Conformes</th><th>Rechazos</th><th>Lotes</th></tr></thead>\n            <tbody><tr v-for=\"h in P.histTurnos\" :key=\"h.fin\"><td class=\"mono\">{{ fecha(h.inicio) }}</td><td class=\"mono\">{{ fecha(h.fin) }}</td><td>{{ pct(h.oee) }}</td><td>{{ h.ok }}</td><td>{{ h.rej }}</td><td>{{ h.lotes }}</td></tr>\n              <tr v-if=\"!(P.histTurnos || []).length\"><td colspan=\"6\" class=\"mut\">Aún no se ha cerrado ningún turno.</td></tr></tbody></table>\n          <div class=\"cmd\"><button @click=\"ui('reset')\">Reiniciar turno</button><button @click=\"confirmar() && ui('reset_todo')\">Reinicio completo (pruebas)</button><button @click=\"ui('cerrar')\">Cerrar turno y enviar reporte</button></div>\n        </div>\n        <div class=\"pn\">\n          <div class=\"pt\">Bitácora de eventos</div>\n          <table class=\"tb\"><tbody><tr v-for=\"(e, i) in (P.ev || []).slice(0, 14)\" :key=\"i\"><td class=\"mono\" style=\"width:70px\">{{ hora(e.t) }}</td><td style=\"width:44px\">{{ e.sis }}</td><td>{{ e.txt }}</td></tr></tbody></table>\n        </div>\n      </div>\n    </section>\n\n    <!-- ALARMAS -->\n    <section v-if=\"tab === 'al'\">\n      <div class=\"pn\">\n        <div class=\"pt\">Alarmas activas <button class=\"sm\" style=\"margin-left:auto\" @click=\"ui('ack_todas')\">Reconocer todas</button></div>\n        <table class=\"tb\"><thead><tr><th>Prioridad</th><th>Alarma</th><th>Desde</th><th>Estado</th><th></th></tr></thead>\n          <tbody><tr v-for=\"a in P.alarmas\" :key=\"a.id\" :class=\"{ unack: !a.ack }\"><td><span :class=\"['pr', 'p' + a.prio]\">{{ a.prio }}</span></td><td>{{ a.txt }}</td><td class=\"mono\">{{ hora(a.t) }}</td><td>{{ a.ack ? 'Reconocida' : 'Sin reconocer' }}</td>\n            <td><button class=\"sm\" v-if=\"!a.ack\" @click=\"ui('ack', a.id)\">Reconocer</button></td></tr>\n            <tr v-if=\"!(P.alarmas || []).length\"><td colspan=\"5\" class=\"mut\">Sin alarmas activas.</td></tr></tbody></table>\n      </div>\n      <div class=\"pn\">\n        <div class=\"pt\">Histórico de alarmas</div>\n        <table class=\"tb\"><thead><tr><th>Prioridad</th><th>Alarma</th><th>Inicio</th><th>Fin</th><th>Reconocida</th></tr></thead>\n          <tbody><tr v-for=\"(a, i) in P.alarmHist\" :key=\"i\"><td><span :class=\"['pr', 'p' + a.prio]\">{{ a.prio }}</span></td><td>{{ a.txt }}</td><td class=\"mono\">{{ fecha(a.t) }}</td><td class=\"mono\">{{ fecha(a.fin) }}</td><td class=\"mono\">{{ a.ack ? hora(a.ack) : '—' }}</td></tr>\n            <tr v-if=\"!(P.alarmHist || []).length\"><td colspan=\"5\" class=\"mut\">Sin registros.</td></tr></tbody></table>\n      </div>\n    </section>\n  </div>\n</template>\n\n<script>\nexport default {\n  data () { return { tab: 'res', tabs: [{ id: 'res', txt: 'Resumen' }, { id: 'lin', txt: 'Línea' }, { id: 'lot', txt: 'Lotes y recetas' }, { id: 'ten', txt: 'Tendencias e históricos' }, { id: 'al', txt: 'Alarmas' }] } },\n  computed: {\n    P () { return (this.msg && this.msg.payload) || { recetas: {}, ordenes: [] } },\n    d () { return this.P.d || {} },\n    rb () { return this.P.robot || {} },\n    k () { return this.P.kpi || { ok: 0, rej: 0, ph: 0, ideal: 6, meta: 0.85 } },\n    L () { return this.P.loteActual },\n    mant () { return this.P.mant || { h: 0, intervalo: 250 } },\n    top () { return (this.P.alarmas || [])[0] || null },\n    ult () { return (this.P.insp || [])[0] || null },\n    minimo () { return (this.L && this.L.peso_min) || (this.ult && this.ult.minimo) || 495 },\n    robTxt () { if (!this.P.robOnline) return 'SIN DATOS'; const h = this.rb.Habilitado === undefined ? this.rb.Marcha : this.rb.Habilitado; return h ? (this.rb.Marcha ? 'EN CICLO' : 'HABILITADO') : 'DETENIDO' },\n    kpis () {\n      const k = this.k, p = v => v === null || v === undefined ? 0 : v * 100\n      return [\n        { n: 'OEE · E16', v: p(k.oee), txt: this.pct(k.oee), lo: 60, meta: p(k.meta), bad: k.oee < 0.6 && this.P.turno, sub: '' },\n        { n: 'Disponibilidad', v: p(k.disp), txt: this.pct(k.disp), lo: 80, meta: 90, bad: k.disp < 0.8 && this.P.turno, sub: 'Paros ' + this.dur((this.P.plan || 0) - (this.P.oper || 0)) },\n        { n: 'Rendimiento', v: p(k.rend), txt: this.pct(k.rend), lo: 70, meta: 95, bad: k.rend < 0.5 && this.P.turno, sub: 'Ciclo ' + (k.ciclo ? k.ciclo.toFixed(1) + ' s' : '—') + ' / ideal ' + k.ideal + ' s' },\n        { n: 'Calidad', v: p(k.cal), txt: this.pct(k.cal), lo: 90, meta: 98, bad: k.cal !== null && k.cal < 0.9, sub: k.ok + ' conformes · ' + k.rej + ' rechazos' }\n      ]\n    },\n    equipos () {\n      const d = this.d, f = !!this.P.falla, pu = !!this.rb.Puerta_Abierta, rn = v => v ? 'run' : ''\n      return [\n        { id: 'BT-01', nom: 'Entrada', x: 10, w: 140, est: d.BT01_Run ? 'EN MARCHA' : 'DETENIDA', cls: rn(d.BT01_Run) },\n        { id: 'R-01', nom: 'Celda ABB', x: 190, w: 150, est: pu ? 'PUERTA ABIERTA' : this.robTxt, cls: pu ? 'a1' : rn(this.robTxt === 'EN CICLO' || d.R2 || d.R3 || d.R4 || d.R5 || d.R6 || d.R7 || d.R8 || d.R9) },\n        { id: 'E16', nom: 'Termoformadora', x: 380, w: 230, est: f ? 'FALLA' : (d.S2 || d.S3 ? 'SELLANDO' : d.S1 || d.S4 ? 'AVANZA' : 'REPOSO'), cls: f ? 'a1' : (this.mant.orden ? 'a2' : rn(d.S1 || d.S2 || d.S3 || d.S4)) },\n        { id: 'BT-02', nom: 'Transferencia', x: 650, w: 120, est: d.BT02_Run ? 'EN MARCHA' : 'DETENIDA', cls: rn(d.BT02_Run) },\n        { id: 'E18', nom: 'Inspección', x: 810, w: 150, est: d.I3 || d.I4 ? 'RECHAZANDO' : d.I1 || d.I5 ? 'TRANSPORTA' : 'REPOSO', cls: d.I3 || d.I4 ? 'rj' : rn(d.I1 || d.I2 || d.I5) },\n        { id: 'E19', nom: 'Encajado', x: 1000, w: 90, est: (this.k.ok || 0) + ' u', cls: rn(d.Auto) }\n      ]\n    },\n    sens () { const d = this.d; return [{ id: 'PE-01', x: 140, on: d.PE01_Detect }, { id: 'PE-02', x: 500, on: d.PE02_Detect }, { id: 'PE-03', x: 900, on: d.PE03_Detect }, { id: 'PE-04', x: 950, on: d.PE04_Detect }] },\n    pesos () { return (this.P.pesos || []).slice(-60) },\n    pesoLine () { const p = this.pesos; if (p.length < 2) return ''; return p.map((x, i) => (30 + i * 480 / (p.length - 1)).toFixed(1) + ',' + this.yp(x.p).toFixed(1)).join(' ') },\n    pesoBad () { const p = this.pesos; if (p.length < 2) return []; return p.map((x, i) => ({ x: 30 + i * 480 / (p.length - 1), y: this.yp(x.p), b: x.p < x.m })).filter(z => z.b) },\n    fall () {\n      const p = this.P.perd || { posibles: 0, paros: 0, velocidad: 0, rechazos: 0, buenas: 0 }\n      const m = Math.max(1, p.posibles), sc = v => v / m * 130\n      let top = p.posibles\n      const w = [{ n: 'Posibles', v: p.posibles, y: 150 - sc(p.posibles), h: sc(p.posibles), c: 'b0' }]\n      for (const [n, v] of [['Paros', p.paros], ['Velocidad', p.velocidad], ['Rechazos', p.rechazos]]) { w.push({ n, v, y: 150 - sc(top), h: sc(Math.min(v, top)), c: 'b1' }); top = Math.max(0, top - v) }\n      w.push({ n: 'Buenas', v: p.buenas, y: 150 - sc(p.buenas), h: sc(p.buenas), c: 'b2' })\n      return w\n    }\n  },\n  methods: {\n    confirmar () { return window.confirm('¿Borrar lotes, órdenes, alarmas, históricos y mantenimiento? Solo para pruebas.') },\n    ui (a, v) { this.send({ topic: 'ui', payload: { a, v } }) },\n    etapa (p, n) { for (let i = 0; i <= n; i++) if (this.d[p + i]) return p + i; return '—' },\n    pct (v) { return v === null || v === undefined ? '—' : (v * 100).toFixed(1) + ' %' },\n    dur (s) { s = Math.max(0, Math.floor(s || 0)); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':') },\n    hora (t) { return t ? new Date(t).toLocaleTimeString('es-CO', { hour12: false }) : '—' },\n    fecha (t) { return t ? new Date(t).toLocaleString('es-CO', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—' },\n    tri (x, y) { return `${x},${y - 12} ${x - 11},${y + 8} ${x + 11},${y + 8}` },\n    yp (g) { return 140 - (Math.max(475, Math.min(535, g)) - 475) / 60 * 130 },\n    yk (v) { return 150 - Math.max(0, Math.min(1, v || 0)) * 140 },\n    kLine (f) { const h = this.P.kpiHist || []; if (h.length < 2) return ''; return h.map((p, i) => (30 + i * 480 / (h.length - 1)).toFixed(1) + ',' + this.yk(p[f]).toFixed(1)).join(' ') }\n  }\n}\n</script>\n\n<style scoped>\n.hp { font-family: \"Segoe UI\", Arial, sans-serif; color: #1f1f1f; background: #d6d8da; padding: 8px; border-radius: 4px; }\n.hd { display: flex; align-items: stretch; background: #3a3f44; color: #e8e8e8; border-radius: 3px; flex-wrap: wrap; }\n.id { padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; } .id b { font-size: 15px; color: #fff; } .id span { font-size: 11px; color: #b5b9bd; }\n.nav { display: flex; } .nav button { background: none; border: none; color: #cfd2d5; padding: 0 16px; font-size: 13px; cursor: pointer; border-bottom: 3px solid transparent; position: relative; }\n.nav button.on { color: #fff; background: #4a5056; border-bottom-color: #e8e8e8; font-weight: 600; }\n.cnt { font-style: normal; background: #c62828; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 6px; }\n.st { display: flex; margin-left: auto; } .st div { padding: 6px 12px; border-left: 1px solid #4a5056; display: flex; flex-direction: column; justify-content: center; }\n.st small { font-size: 10px; color: #b5b9bd; } .st b { font-size: 12px; } .mono { font-family: Consolas, monospace; }\n.band { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 6px 12px; background: #fff; border: 1px solid #9ea3a8; border-radius: 3px; font-size: 13px; }\n.band.ok { color: #555; background: #e9eaeb; }\n.sp { flex: 1; } .mut { color: #6b7075; font-size: 12px; font-weight: 400; }\n.lnk { background: none; border: 1px solid #6b7075; border-radius: 3px; padding: 3px 10px; cursor: pointer; }\n.pr { display: inline-block; min-width: 20px; text-align: center; font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 2px; }\n.p1 { background: #c62828; color: #fff; } .p2 { background: #ef8f00; color: #000; } .p3 { background: #f2d22e; color: #000; }\n.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }\n.pn { background: #eceeef; border: 1px solid #b9bdc1; border-radius: 3px; padding: 10px 12px; margin-bottom: 8px; }\n.pt { font-size: 12px; font-weight: 700; color: #3a3f44; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }\n.big { font-size: 22px; line-height: 1.2; font-weight: 600; color: #1f1f1f; }\n.bar { position: relative; height: 10px; background: #c9ccd0; margin: 6px 0 4px; } .bar.wide { height: 14px; }\n.rng { position: absolute; top: 0; bottom: 0; background: #b0b4b8; } .tgt { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #1f1f1f; }\n.ptr { position: absolute; top: -4px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #1f1f1f; transform: translateX(-6px); }\n.ptr.bad { border-top-color: #ef8f00; } .fill { height: 100%; background: #6b7075; }\n.ft { font-size: 12px; color: #4f5459; margin-top: 4px; }\n.syn { width: 100%; height: auto; } .eq { fill: #dfe1e3; stroke: #8b9095; stroke-width: 1.5; } .eq.a1 { stroke: #c62828; stroke-width: 3; } .eq.a2 { stroke: #ef8f00; stroke-width: 3; }\n.t1 { font-size: 13px; font-weight: 700; text-anchor: middle; fill: #1f1f1f; } .t2 { font-size: 11px; text-anchor: middle; fill: #5a5f64; } .t3 { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #1f1f1f; }\n.t3.a1 { fill: #c62828; } polygon.a1 { fill: #c62828; } polygon.a2 { fill: #ef8f00; } .tri { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #fff; }\n.fl { stroke: #8b9095; stroke-width: 2; } .fl.on { stroke: #2e7d32; stroke-width: 3; stroke-dasharray: 9 6; animation: flujo 0.9s linear infinite; } @keyframes flujo { to { stroke-dashoffset: -15; } }\n.sn { fill: #dfe1e3; stroke: #6b7075; } .sn.on { fill: #2e9cd7; stroke: #0d345f; }\n.eq.run { fill: #d3ead7; stroke: #2e7d32; stroke-width: 2.5; } .t3.run { fill: #1b5e20; } .eq.rj { fill: #fde7c4; stroke: #ef8f00; stroke-width: 2.5; } .t3.rj { fill: #8a5100; }\n.chip { padding: 1px 8px; border-radius: 3px; } .chip.run { background: #2e7d32; color: #fff; } .chip.stp { background: #5a5f64; color: #e8e8e8; } .okt { color: #1b5e20; }\n.row { display: flex; gap: 10px; align-items: baseline; } .lg { font-size: 18px; font-family: Consolas, monospace; }\n.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; } .kv span { color: #5a5f64; } .kv b { font-weight: 600; }\n.a1t { color: #c62828; }\n.cmd { display: flex; gap: 6px; margin-top: 8px; } .cmd button, .sm { flex: 1; background: #dfe1e3; border: 1px solid #6b7075; border-radius: 3px; padding: 8px; font-weight: 600; color: #1f1f1f; cursor: pointer; }\n.sm { flex: none; padding: 3px 10px; font-size: 12px; } button:disabled { opacity: .45; cursor: not-allowed; }\n.ch { width: 100%; height: auto; } .lim { stroke: #1f1f1f; stroke-dasharray: 5 4; } .tr { fill: none; stroke: #1f1f1f; stroke-width: 2; }\n.tr2 { fill: none; stroke: #8b9095; stroke-width: 1.5; } .tr3 { fill: none; stroke: #8b9095; stroke-width: 1.5; stroke-dasharray: 2 3; } .tr4 { fill: none; stroke: #b0b4b8; stroke-width: 1.5; }\n.badpt { fill: #ef8f00; stroke: #000; } .ax { font-size: 10px; fill: #5a5f64; text-anchor: end; } .ax.c { text-anchor: middle; } .vl { font-size: 11px; font-weight: 700; text-anchor: middle; }\n.b0 { fill: #b0b4b8; } .b1 { fill: #8b9095; } .b2 { fill: #3a3f44; }\n.lg2 { font-size: 11px; color: #4f5459; display: flex; gap: 10px; align-items: center; } .k { display: inline-block; width: 14px; height: 2px; } .k1 { background: #1f1f1f; height: 3px; } .k2 { background: #8b9095; } .k3 { border-top: 2px dotted #8b9095; } .k4 { background: #b0b4b8; }\n.tb { width: 100%; border-collapse: collapse; font-size: 12px; } .tb th { text-align: left; font-weight: 600; color: #4f5459; border-bottom: 1px solid #9ea3a8; padding: 4px 6px; } .tb td { border-bottom: 1px solid #d0d3d6; padding: 4px 6px; }\n.unack td { font-weight: 700; }\n@media (max-width: 1100px) { .g4, .g3, .g2 { grid-template-columns: 1fr; } .st { margin-left: 0; } }\n</style>\n",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 440,
+  "y": 480,
+  "wires": [
+   [
+    "pc3mes0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc3ol00000000001",
+  "type": "mqtt out",
+  "z": "pc3tab000000003",
+  "name": "Orden a la línea NX",
+  "topic": "integramotion5/linea/cmd",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc3brk0000000001",
+  "x": 760,
+  "y": 100,
+  "wires": []
+ },
+ {
+  "id": "pc3or00000000001",
+  "type": "mqtt out",
+  "z": "pc3tab000000003",
+  "name": "Orden al robot ABB",
+  "topic": "integramotion5/robot/cmd",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc3brk0000000001",
+  "x": 760,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "pc3orc0000000001",
+  "type": "mqtt out",
+  "z": "pc3tab000000003",
+  "name": "Receta y lote al PC 1",
+  "topic": "integramotion5/linea/receta",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc3brk0000000001",
+  "x": 770,
+  "y": 280,
+  "wires": []
+ },
+ {
+  "id": "pc3dbg1",
+  "type": "debug",
+  "z": "pc3tab000000003",
+  "name": "Orden enviada a NX",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 760,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "pc3dbg2",
+  "type": "debug",
+  "z": "pc3tab000000003",
+  "name": "Orden enviada al robot",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 770,
+  "y": 200,
+  "wires": []
+ },
+ {
+  "id": "pc3dbg3",
+  "type": "debug",
+  "z": "pc3tab000000003",
+  "name": "Receta enviada",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 760,
+  "y": 320,
+  "wires": []
+ },
+ {
+  "id": "pc3mail0000000001",
+  "type": "e-mail",
+  "z": "pc3tab000000003",
+  "server": "smtp.gmail.com",
+  "port": "465",
+  "authtype": "BASIC",
+  "saslformat": true,
+  "token": "oauth2Response.access_token",
+  "secure": true,
+  "tls": true,
+  "name": "",
+  "dname": "Correo (Gmail)",
+  "x": 760,
+  "y": 230,
+  "wires": []
+ },
+ {
+  "id": "pc3fout000000001",
+  "type": "file",
+  "z": "pc3tab000000003",
+  "name": "Guardar histórico",
+  "filename": "historico_scada.json",
+  "filenameType": "str",
+  "appendNewline": false,
+  "createDir": false,
+  "overwriteFile": "true",
+  "encoding": "utf8",
+  "x": 760,
+  "y": 370,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "pc3cmt0000000001",
+  "type": "comment",
+  "z": "pc3tab000000003",
+  "info": "",
+  "x": 520,
+  "y": 30,
+  "wires": [],
+  "name": "SCADA en /dashboard/scada · Correo: cuenta en el nodo Gmail y CORREO_ACTIVO = true en MES ligero · Histórico: historico_scada.json"
+ }
+]

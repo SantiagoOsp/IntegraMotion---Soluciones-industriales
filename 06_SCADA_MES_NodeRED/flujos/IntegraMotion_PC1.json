@@ -1,0 +1,881 @@
+[
+ {
+  "id": "pc1tab0000000001",
+  "type": "tab",
+  "label": "PC1 · Pasarela PLC ↔ MQTT",
+  "disabled": false,
+  "info": "Lee el PLC (Logix Emulate, slot 2) por EtherNet/IP, publica el estado por MQTT, recibe las órdenes del SCADA y simula la controladora de peso de E18."
+ },
+ {
+  "id": "pc1brk0000000001",
+  "type": "mqtt-broker",
+  "name": "HiveMQ público",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "pc1ep00000000001",
+  "type": "eth-ip endpoint",
+  "address": "127.0.0.1",
+  "slot": "2",
+  "cycletime": "300",
+  "name": "IM_Tramo slot 2",
+  "vartable": {
+   "": {
+    "Auto": {
+     "type": "BOOL"
+    },
+    "Start_PB": {
+     "type": "BOOL"
+    },
+    "Stop_PB": {
+     "type": "BOOL"
+    },
+    "Reject_Req": {
+     "type": "BOOL"
+    },
+    "PE01_Detect": {
+     "type": "BOOL"
+    },
+    "PE02_Detect": {
+     "type": "BOOL"
+    },
+    "PE03_Detect": {
+     "type": "BOOL"
+    },
+    "PE04_Detect": {
+     "type": "BOOL"
+    },
+    "BT01_Run": {
+     "type": "BOOL"
+    },
+    "R01_Z_Cmd": {
+     "type": "BOOL"
+    },
+    "R01_X_Go": {
+     "type": "BOOL"
+    },
+    "R01_Grip": {
+     "type": "BOOL"
+    },
+    "E16_Run": {
+     "type": "BOOL"
+    },
+    "E16_Seal": {
+     "type": "BOOL"
+    },
+    "BT02_Run": {
+     "type": "BOOL"
+    },
+    "BT03_Run": {
+     "type": "BOOL"
+    },
+    "CY01_Extend": {
+     "type": "BOOL"
+    },
+    "R0": {
+     "type": "BOOL"
+    },
+    "R1": {
+     "type": "BOOL"
+    },
+    "R2": {
+     "type": "BOOL"
+    },
+    "R3": {
+     "type": "BOOL"
+    },
+    "R4": {
+     "type": "BOOL"
+    },
+    "R5": {
+     "type": "BOOL"
+    },
+    "R6": {
+     "type": "BOOL"
+    },
+    "R7": {
+     "type": "BOOL"
+    },
+    "R8": {
+     "type": "BOOL"
+    },
+    "R9": {
+     "type": "BOOL"
+    },
+    "S0": {
+     "type": "BOOL"
+    },
+    "S1": {
+     "type": "BOOL"
+    },
+    "S2": {
+     "type": "BOOL"
+    },
+    "S3": {
+     "type": "BOOL"
+    },
+    "S4": {
+     "type": "BOOL"
+    },
+    "I0": {
+     "type": "BOOL"
+    },
+    "I1": {
+     "type": "BOOL"
+    },
+    "I2": {
+     "type": "BOOL"
+    },
+    "I3": {
+     "type": "BOOL"
+    },
+    "I4": {
+     "type": "BOOL"
+    },
+    "I5": {
+     "type": "BOOL"
+    },
+    "Count_OK": {
+     "type": "DINT"
+    },
+    "Count_Reject": {
+     "type": "DINT"
+    },
+    "Count_Pick": {
+     "type": "DINT"
+    },
+    "Recipe_Active": {
+     "type": "DINT"
+    },
+    "Batch_Active": {
+     "type": "DINT"
+    },
+    "Batch_Target": {
+     "type": "DINT"
+    },
+    "Peso_Min": {
+     "type": "DINT"
+    },
+    "Piezas_Caja": {
+     "type": "DINT"
+    },
+    "Vida_Util": {
+     "type": "DINT"
+    },
+    "Batch_Pick": {
+     "type": "DINT"
+    },
+    "Batch_OK": {
+     "type": "DINT"
+    },
+    "Batch_Done": {
+     "type": "BOOL"
+    },
+    "Recipe_Req": {
+     "type": "DINT"
+    },
+    "Batch_Req": {
+     "type": "DINT"
+    },
+    "Target_Req": {
+     "type": "DINT"
+    },
+    "PesoMin_Req": {
+     "type": "DINT"
+    },
+    "Caja_Req": {
+     "type": "DINT"
+    },
+    "Vida_Req": {
+     "type": "DINT"
+    },
+    "Load_Recipe": {
+     "type": "BOOL"
+    }
+   }
+  }
+ },
+ {
+  "id": "pc1in00000000001",
+  "type": "eth-ip in",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "mode": "all",
+  "variable": "",
+  "program": "",
+  "name": "Leer PLC",
+  "x": 130,
+  "y": 100,
+  "wires": [
+   [
+    "pc1ret0000000001",
+    "pc1insp000000001",
+    "pc1rob0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1tick000000001",
+  "type": "inject",
+  "z": "pc1tab0000000001",
+  "name": "Cada 1 s",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "1",
+  "topic": "tick",
+  "x": 130,
+  "y": 160,
+  "wires": [
+   [
+    "pc1ret0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1ret0000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Retener último estado",
+  "func": "// El nodo eth-ip solo envía cuando cambia algún tag; aquí se guarda el último estado\n// y se reenvía cada segundo para que el SCADA sepa que la conexión sigue viva.\nif (msg.topic === 'tick') {\n    const ultimo = context.get('ultimo');\n    if (!ultimo) return null;\n    return { payload: ultimo.payload, cambio: ultimo.cambio };\n}\nconst ultimo = { payload: msg.payload, cambio: Date.now() };\ncontext.set('ultimo', ultimo);\nreturn { payload: ultimo.payload, cambio: ultimo.cambio };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 360,
+  "y": 120,
+  "wires": [
+   [
+    "pc1pub0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1pub0000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Agregar hora",
+  "func": "// Publica el estado completo del PLC con marca de tiempo\nmsg.payload = Object.assign({}, msg.payload, { ts: Date.now() });\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 570,
+  "y": 120,
+  "wires": [
+   [
+    "pc1oest000000001",
+    "pc1dbg0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1oest000000001",
+  "type": "mqtt out",
+  "z": "pc1tab0000000001",
+  "name": "Estado de la línea",
+  "topic": "integramotion5/linea/estado",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc1brk0000000001",
+  "x": 820,
+  "y": 120,
+  "wires": []
+ },
+ {
+  "id": "pc1dbg0000000001",
+  "type": "debug",
+  "z": "pc1tab0000000001",
+  "name": "Estado publicado",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 810,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "pc1insp000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Controladora de peso simulada",
+  "func": "// Controladora de peso y detector de metales simulados para E18.\n// Entrada 1: estado del PLC (objeto con todos los tags).\n// Entrada 2: msg.topic === 'manual' -> rechazar la siguiente pieza por pedido del operador.\n// Salida 1: valor para Reject_Req (true/false) solo cuando debe cambiar.\n// Salida 2: resultado de cada inspección (para MQTT y el dashboard).\nconst PESO_MEDIO = 505, DESV = 4, P_METAL = 0.01;\n\nlet q = context.get('q') || [];\nlet prev = context.get('prev') || {};\nlet n = context.get('n') || 0;\nlet manual = context.get('manual') || false;\n\nfunction normal() { // Box-Muller\n    let u = 0, v = 0;\n    while (u === 0) u = Math.random();\n    while (v === 0) v = Math.random();\n    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);\n}\n\nif (msg.topic === 'manual') {\n    // Se aplica a la próxima pieza que sale de E16 (PE-02): así siempre hay tiempo de preparar el cilindro\n    manual = true;\n    node.status({ text: 'Rechazo pedido: se aplica a la próxima pieza que sale de E16' });\n    context.set('q', q); context.set('manual', manual);\n    return [null, null];\n}\n\nconst d = msg.payload || {};\nlet out2 = null;\n// Peso mínimo de la receta activa (lo entrega el PLC); 495 g si aún no hay receta cargada\nconst PESO_MIN = Number(d.Peso_Min) > 0 ? Number(d.Peso_Min) : 495;\nconst RECETA = d.Recipe_Active === 2 ? 'Q2' : d.Recipe_Active === 1 ? 'Q1' : '';\nconst LOTE = Number(d.Batch_Active) || 0;\n\n// Pieza sellada en E16 (flanco de PE-02): se pesa y entra a la fila\nif (d.PE02_Detect && !prev.PE02_Detect) {\n    n += 1;\n    const peso = Math.round((PESO_MEDIO + DESV * normal()) * 10) / 10;\n    const metal = Math.random() < P_METAL;\n    let falla = false, causa = '';\n    if (metal) { falla = true; causa = 'Metal detectado'; }\n    else if (peso < PESO_MIN) { falla = true; causa = 'Bajo peso'; }\n    if (manual) { falla = true; causa = 'Pedido del operador'; manual = false; }\n    q.push({ pieza: n, peso: peso, falla: falla, causa: causa, minimo: PESO_MIN, receta: RECETA, lote: LOTE });\n}\n\n// Pieza llega a E18 (flanco de PE-03): sale de la fila y se informa el resultado\nif (d.PE03_Detect && !prev.PE03_Detect && q.length) {\n    const p = q.shift();\n    // El resultado informado es lo que de verdad hará el cilindro (Reject_Req en el momento de llegar)\n    const rech = !!d.Reject_Req;\n    if (p.falla && !rech) node.warn('Pieza ' + p.pieza + ': el rechazo llegó tarde, pasa como conforme');\n    out2 = { payload: { pieza: p.pieza, peso: p.peso, resultado: rech ? 'Rechazada' : 'Conforme', causa: rech ? (p.causa || 'Pedido del operador') : '', minimo: p.minimo, receta: p.receta, lote: p.lote, ts: Date.now() } };\n}\n\n// Dejar preparado Reject_Req para la pieza que viene, fuera de la zona de decisión\nlet out1 = null;\nconst ocupado = d.PE03_Detect || d.I2 || d.I3 || d.I4;\nconst deseado = q.length ? q[0].falla : false;\nif (!ocupado && !!d.Reject_Req !== deseado) out1 = { payload: deseado };\n\ncontext.set('q', q); context.set('prev', d); context.set('n', n); context.set('manual', manual);\nnode.status({ text: 'En fila: ' + q.length + (q.length && q[0].falla ? ' · próxima: rechazo' : '') });\nreturn [out1, out2];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 380,
+  "y": 260,
+  "wires": [
+   [
+    "pc1orej000000001"
+   ],
+   [
+    "pc1oins000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1orej000000001",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Reject_Req",
+  "program": "",
+  "name": "Reject_Req",
+  "x": 650,
+  "y": 240,
+  "wires": []
+ },
+ {
+  "id": "pc1oins000000001",
+  "type": "mqtt out",
+  "z": "pc1tab0000000001",
+  "name": "Resultado de inspección",
+  "topic": "integramotion5/linea/inspeccion",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc1brk0000000001",
+  "x": 680,
+  "y": 290,
+  "wires": []
+ },
+ {
+  "id": "pc1rob0000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Inicio de ciclo del robot",
+  "func": "// Avisa al portátil 2 (RobotStudio) cuando la celda inicia un ciclo de carga (flanco de R2)\nconst d = msg.payload || {};\nconst prev = context.get('r2') || false;\ncontext.set('r2', !!d.R2);\nif (d.R2 && !prev) return { payload: { pieza: (d.Count_Pick || 0) + 1, ts: Date.now() } };\nreturn null;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 370,
+  "y": 380,
+  "wires": [
+   [
+    "pc1orob000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1orob000000001",
+  "type": "mqtt out",
+  "z": "pc1tab0000000001",
+  "name": "robot/start",
+  "topic": "integramotion5/robot/start",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc1brk0000000001",
+  "x": 640,
+  "y": 380,
+  "wires": []
+ },
+ {
+  "id": "pc1irob000000001",
+  "type": "mqtt in",
+  "z": "pc1tab0000000001",
+  "name": "robot/done",
+  "topic": "integramotion5/robot/done",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc1brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 440,
+  "wires": [
+   [
+    "pc1dbg0000000002"
+   ]
+  ]
+ },
+ {
+  "id": "pc1dbg0000000002",
+  "type": "debug",
+  "z": "pc1tab0000000001",
+  "name": "Respuesta del robot",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 370,
+  "y": 440,
+  "wires": []
+ },
+ {
+  "id": "pc1icmd000000001",
+  "type": "mqtt in",
+  "z": "pc1tab0000000001",
+  "name": "Órdenes del SCADA",
+  "topic": "integramotion5/linea/cmd",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "pc1brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 540,
+  "wires": [
+   [
+    "pc1sw00000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1sw00000000001",
+  "type": "switch",
+  "z": "pc1tab0000000001",
+  "name": "Orden",
+  "property": "payload",
+  "propertyType": "msg",
+  "rules": [
+   {
+    "t": "eq",
+    "v": "start",
+    "vt": "str"
+   },
+   {
+    "t": "eq",
+    "v": "stop",
+    "vt": "str"
+   },
+   {
+    "t": "eq",
+    "v": "reject",
+    "vt": "str"
+   }
+  ],
+  "checkall": "true",
+  "repair": false,
+  "outputs": 3,
+  "x": 340,
+  "y": 540,
+  "wires": [
+   [
+    "pc1trs0000000001"
+   ],
+   [
+    "pc1trp0000000001"
+   ],
+   [
+    "pc1chg0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1trs0000000001",
+  "type": "trigger",
+  "z": "pc1tab0000000001",
+  "name": "Pulso 300 ms",
+  "op1": "true",
+  "op2": "false",
+  "op1type": "bool",
+  "op2type": "bool",
+  "duration": "300",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "ms",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 520,
+  "y": 500,
+  "wires": [
+   [
+    "pc1ost0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1trp0000000001",
+  "type": "trigger",
+  "z": "pc1tab0000000001",
+  "name": "Pulso 300 ms",
+  "op1": "true",
+  "op2": "false",
+  "op1type": "bool",
+  "op2type": "bool",
+  "duration": "300",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "ms",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 520,
+  "y": 540,
+  "wires": [
+   [
+    "pc1osp0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1ost0000000001",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Start_PB",
+  "program": "",
+  "name": "Start_PB",
+  "x": 720,
+  "y": 500,
+  "wires": []
+ },
+ {
+  "id": "pc1osp0000000001",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Stop_PB",
+  "program": "",
+  "name": "Stop_PB",
+  "x": 720,
+  "y": 540,
+  "wires": []
+ },
+ {
+  "id": "pc1chg0000000001",
+  "type": "change",
+  "z": "pc1tab0000000001",
+  "name": "Rechazo manual",
+  "rules": [
+   {
+    "t": "set",
+    "p": "topic",
+    "pt": "msg",
+    "to": "manual",
+    "tot": "str"
+   }
+  ],
+  "action": "",
+  "property": "",
+  "from": "",
+  "to": "",
+  "reg": false,
+  "x": 540,
+  "y": 590,
+  "wires": [
+   [
+    "pc1insp000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1ipta000000001",
+  "type": "mqtt in",
+  "z": "pc1tab0000000001",
+  "name": "robot/estado (puerta)",
+  "topic": "integramotion5/robot/estado",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc1brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 660,
+  "wires": [
+   [
+    "pc1pta0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1pta0000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Enclavamiento puerta → línea",
+  "func": "// Puerta de la celda abierta: se detiene la línea NX. Al cerrarse, la línea vuelve a arrancar\n// (solo si la detuvo la puerta). El robot sigue requiriendo rearme local en el PC 2.\nconst abierta = !!(msg.payload && msg.payload.Puerta_Abierta);\nconst prev = context.get('prev');\ncontext.set('prev', abierta);\nif (prev === undefined || prev === abierta) return [null, null];\nif (abierta) { context.set('detuvo', true); node.status({ fill: 'red', shape: 'dot', text: 'Puerta abierta · línea detenida' }); return [null, { payload: 'stop' }]; }\nnode.status({ fill: 'green', shape: 'dot', text: 'Puerta cerrada' });\nif (context.get('detuvo')) { context.set('detuvo', false); return [{ payload: 'start' }, null]; }\nreturn [null, null];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 390,
+  "y": 660,
+  "wires": [
+   [
+    "pc1trs0000000001"
+   ],
+   [
+    "pc1trp0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1cmt0000000001",
+  "type": "comment",
+  "z": "pc1tab0000000001",
+  "name": "Tópicos: integramotion5/linea/estado · /linea/inspeccion · /linea/cmd · /robot/start · /robot/done",
+  "info": "",
+  "x": 360,
+  "y": 30,
+  "wires": []
+ },
+ {
+  "id": "pc1irec000000001",
+  "type": "mqtt in",
+  "z": "pc1tab0000000001",
+  "name": "Receta y lote (SCADA)",
+  "topic": "integramotion5/linea/receta",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc1brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 740,
+  "wires": [
+   [
+    "pc1rec0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1rec0000000001",
+  "type": "function",
+  "z": "pc1tab0000000001",
+  "name": "Escribir receta en el PLC",
+  "func": "// Orden del SCADA: escribe receta y lote en los tags *_Req y luego da el pulso de Load_Recipe.\n// El PLC solo la acepta con la línea detenida.\nconst r = msg.payload || {};\nconst campos = ['receta', 'lote', 'objetivo', 'peso_min', 'piezas_caja', 'vida'];\n// MQTT QoS 1 puede entregar el mismo mensaje dos veces: ignorar órdenes repetidas\nif (r.id && r.id === context.get('ultimoId')) { node.warn('Receta repetida ignorada'); return null; }\nif (r.id) context.set('ultimoId', r.id);\nif (!campos.every(c => Number.isFinite(Number(r[c])))) { node.warn('Receta incompleta'); return null; }\nnode.status({ fill: 'blue', shape: 'dot', text: 'Receta ' + r.receta + ' · lote ' + r.lote + ' · ' + r.objetivo + ' u' });\nreturn campos.map(c => ({ payload: Math.round(Number(r[c])) })).concat([{ payload: true }]);\n",
+  "outputs": 7,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 400,
+  "y": 740,
+  "wires": [
+   [
+    "pc1wreq000000000"
+   ],
+   [
+    "pc1wreq000000001"
+   ],
+   [
+    "pc1wreq000000002"
+   ],
+   [
+    "pc1wreq000000003"
+   ],
+   [
+    "pc1wreq000000004"
+   ],
+   [
+    "pc1wreq000000005"
+   ],
+   [
+    "pc1dly0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1wreq000000000",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Recipe_Req",
+  "program": "",
+  "name": "Recipe_Req",
+  "x": 680,
+  "y": 700,
+  "wires": []
+ },
+ {
+  "id": "pc1wreq000000001",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Batch_Req",
+  "program": "",
+  "name": "Batch_Req",
+  "x": 680,
+  "y": 730,
+  "wires": []
+ },
+ {
+  "id": "pc1wreq000000002",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Target_Req",
+  "program": "",
+  "name": "Target_Req",
+  "x": 680,
+  "y": 760,
+  "wires": []
+ },
+ {
+  "id": "pc1wreq000000003",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "PesoMin_Req",
+  "program": "",
+  "name": "PesoMin_Req",
+  "x": 680,
+  "y": 790,
+  "wires": []
+ },
+ {
+  "id": "pc1wreq000000004",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Caja_Req",
+  "program": "",
+  "name": "Caja_Req",
+  "x": 680,
+  "y": 820,
+  "wires": []
+ },
+ {
+  "id": "pc1wreq000000005",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Vida_Req",
+  "program": "",
+  "name": "Vida_Req",
+  "x": 680,
+  "y": 850,
+  "wires": []
+ },
+ {
+  "id": "pc1dly0000000001",
+  "type": "delay",
+  "z": "pc1tab0000000001",
+  "name": "Esperar 0,8 s",
+  "pauseType": "delay",
+  "timeout": "800",
+  "timeoutUnits": "milliseconds",
+  "rate": "1",
+  "nbRateUnits": "1",
+  "rateUnits": "second",
+  "randomFirst": "1",
+  "randomLast": "5",
+  "randomUnits": "seconds",
+  "drop": false,
+  "allowrate": false,
+  "outputs": 1,
+  "x": 640,
+  "y": 900,
+  "wires": [
+   [
+    "pc1trl0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1trl0000000001",
+  "type": "trigger",
+  "z": "pc1tab0000000001",
+  "name": "Pulso 300 ms",
+  "op1": "true",
+  "op2": "false",
+  "op1type": "bool",
+  "op2type": "bool",
+  "duration": "300",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "ms",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 820,
+  "y": 900,
+  "wires": [
+   [
+    "pc1wld0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc1wld0000000001",
+  "type": "eth-ip out",
+  "z": "pc1tab0000000001",
+  "endpoint": "pc1ep00000000001",
+  "variable": "Load_Recipe",
+  "program": "",
+  "name": "Load_Recipe",
+  "x": 1010,
+  "y": 900,
+  "wires": []
+ }
+]
