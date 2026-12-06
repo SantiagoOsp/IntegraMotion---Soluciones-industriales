@@ -2,6 +2,21 @@
 
 El proyecto dura **15 meses** (octubre de 2026 a diciembre de 2027) en cuatro fases con compuertas de decisión: el cliente solo invierte en la siguiente fase cuando la anterior demuestra resultados. Inversión total de **COP 2.237,3 M** sin IVA (1.432,3 M en equipos) y 4.243 horas de ingeniería. Todo se entrega llave en mano con 10 % de margen, menos la hiladora y el CIP, que van por gestión de compra.
 
+```mermaid
+gantt
+  title Cronograma por fases (15 meses)
+  dateFormat YYYY-MM
+  axisFormat %b %y
+  section Fase 0
+  Ingeniería y validación virtual (12 semanas) :f0, 2026-10, 3M
+  section Fase 1
+  Instrumentación, control, SCADA y MES :f1, 2027-01, 4M
+  section Fase 2
+  Hiladora continua y CIP :f2, 2027-04, 4M
+  section Fase 3
+  Celda robotizada :f3, 2027-08, 5M
+```
+
 | Indicador | Valor |
 |---|---:|
 | Valor presente neto (12 %, 10 años, pesos de 2026) | COP 820,5 M |

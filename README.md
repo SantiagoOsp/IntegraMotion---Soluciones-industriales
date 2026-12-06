@@ -1,15 +1,21 @@
-# IntegraMotion · Soluciones industriales 5.0
+<p align="center"><img src="assets/logo.png" alt="IntegraMotion" width="320"></p>
 
-**Automatización de la línea de quesos de Lácteos Fúquene S.A.S. para 37.000 L/día**
+<h3 align="center">Automatización de la línea de quesos de Lácteos Fúquene para 37.000 L/día</h3>
 
-Proyecto integrador de Automatización de Procesos de Manufactura (APM), Universidad Nacional de Colombia, 2026-2. Equipo 5.
+<p align="center">Integradora: <b>IntegraMotion S.A.S.</b> · Cliente: <b>Lácteos Fúquene S.A.S.</b>, planta de Ubaté (Cundinamarca)</p>
 
-| | |
-|---|---|
-| Empresa integradora | IntegraMotion S.A.S. |
-| Cliente | Lácteos Fúquene S.A.S., planta de Ubaté (Cundinamarca) |
-| Página web | [santiagoosp.github.io/integramotion-web](https://santiagoosp.github.io/integramotion-web) |
-| Video de sustentación | *(enlace de YouTube por agregar)* |
+<p align="center">Proyecto integrador · Automatización de Procesos de Manufactura · Universidad Nacional de Colombia · 2026-2 · Equipo 5</p>
+
+<p align="center">
+<a href="https://santiagoosp.github.io/integramotion-web">Página web</a> ·
+<a href="#">Video de sustentación (por agregar)</a> ·
+<a href="#organización-del-repositorio">Repositorio</a>
+</p>
+
+<p align="center">
+<img src="assets/gemelo_nx.png" alt="Gemelo digital en NX" width="49%">
+<img src="assets/celda_robotstudio.png" alt="Celda robotizada en RobotStudio" width="49%">
+</p>
 
 ---
 
@@ -81,14 +87,16 @@ La versión de noviembre (entrega 1) quedó guardada con la etiqueta [`entrega-1
 
 ## Equipo
 
-| Integrante | Cargo | Aporte principal |
-|---|---|---|
-| Santiago Ospina | CEO | Gestión del proyecto, arquitectura ISA-95, ERP, página web y repositorio |
-| Marco Morales | CTO | Recetas ISA-88, PLC, Grafcet y Ladder, gemelo digital en NX, comunicaciones |
-| Dixon Cuesta | CFO | Finanzas, cronograma, SCADA y MES |
-| Yesid Ojeda | COO | VSM y simulación en Tecnomatix |
-| Juan Andrés Moreno | CDO | Problema, medidas organizacionales y simulación en Tecnomatix |
-| Carlos Guzmán | CCO | Instrumentación y celda robotizada |
+<table>
+<tr>
+<td align="center" width="16%"><img src="assets/foto_santiago.png" width="110" alt="Santiago Ospina"><br><b>Santiago Ospina</b><br>CEO<br><sub>Gestión, ISA-95, ERP, web y repositorio</sub></td>
+<td align="center" width="16%"><img src="assets/foto_marco.png" width="110" alt="Marco Morales"><br><b>Marco Morales</b><br>CTO<br><sub>ISA-88, PLC, Grafcet y Ladder, gemelo NX, comunicaciones</sub></td>
+<td align="center" width="16%"><img src="assets/foto_dixon.png" width="110" alt="Dixon Cuesta"><br><b>Dixon Cuesta</b><br>CFO<br><sub>Finanzas, cronograma, SCADA y MES</sub></td>
+<td align="center" width="16%"><img src="assets/foto_yesid.png" width="110" alt="Yesid Ojeda"><br><b>Yesid Ojeda</b><br>COO<br><sub>VSM y Tecnomatix</sub></td>
+<td align="center" width="16%"><img src="assets/foto_juan.png" width="110" alt="Juan Andrés Moreno"><br><b>Juan Andrés Moreno</b><br>CDO<br><sub>Problema, medidas y Tecnomatix</sub></td>
+<td align="center" width="16%"><img src="assets/foto_carlos.png" width="110" alt="Carlos Guzmán"><br><b>Carlos Guzmán</b><br>CCO<br><sub>Instrumentación y celda robotizada</sub></td>
+</tr>
+</table>
 
 ## Software
 
