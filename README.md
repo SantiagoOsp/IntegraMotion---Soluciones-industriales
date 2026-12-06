@@ -58,29 +58,6 @@ Cada sección resume un módulo del proyecto y enlaza su material de apoyo (PDF,
 
 ---
 
-## Arquitectura de la demostración
-
-```mermaid
-flowchart LR
-  subgraph PC1["PC 1 · Control y gemelo"]
-    NX["Gemelo digital<br/>NX MCD"] <-->|OPC · RSLinx| PLC["PLC CompactLogix<br/>Logix Emulate"]
-    PLC <-->|EtherNet/IP| N1["Node-RED<br/>pasarela"]
-  end
-  subgraph PC3["PC 3 · Supervisión y gestión"]
-    SC["SCADA y MES<br/>Node-RED (ISA-101)"] --> MAIL["Correos"]
-  end
-  subgraph PC2["PC 2 · Celda"]
-    RS["RobotStudio<br/>ABB IRB 360"]
-  end
-  N1 <-->|MQTT| B(("Broker MQTT<br/>en la nube"))
-  SC <-->|MQTT| B
-  RS <-->|OPC UA / MQTT| B
-```
-
-El detalle de protocolos y del recorrido de una orden está en la sección [3](#3--arquitectura-de-automatización-isa-95).
-
----
-
 ## 1 · Caso y diagnóstico
 
 <sub>Carpeta: [01_Caso_y_diagnostico](01_Caso_y_diagnostico)</sub>
@@ -289,7 +266,7 @@ La línea automatizada es la de quesos: **Q1 campesino**, **Q2 doble crema** y *
 En la demostración, el SCADA envía al PLC la receta, el número de lote, la cantidad y el peso mínimo; el PLC cuenta el lote y vacía la línea al terminarlo (ver la sección 4).
 
 <details>
-<summary><b>Ver el detalle técnico: planta, distribución, ISA-88 (modelo físico, procedimental, recetas, condiciones, fases) e instrumentación</b></summary>
+<summary><b>Ver el detalle de ISA-88: recetas maestras con ingredientes por lote, condiciones de proceso, modelo físico y procedimental, fases e interbloqueos, distribución de planta e instrumentación</b></summary>
 
 ##### 1. Planta, productos y selección de línea
 
@@ -590,16 +567,6 @@ sequenceDiagram
 
 <p align="center"><img src="assets/arquitectura_comunicaciones.png" alt="Arquitectura de comunicaciones" width="80%"></p>
 
-**Comunicaciones de la demostración.**
-
-| Enlace | Protocolo |
-|---|---|
-| Gemelo NX ↔ PLC | OPC (RSLinx con Logix Emulate) |
-| Node-RED ↔ PLC | EtherNet/IP |
-| Entre los tres portátiles | MQTT por un broker en la nube |
-| Node-RED ↔ RobotStudio | OPC UA |
-| MES → correo | SMTP |
-
 **Material de apoyo**
 
 | Archivo | Contenido |
@@ -607,7 +574,6 @@ sequenceDiagram
 | [D01_Arquitectura_Comunicaciones.pdf](03_Arquitectura_ISA-95/D01_Arquitectura_Comunicaciones.pdf) | Arquitectura de comunicaciones por niveles |
 | [D03_Piramide_ISA95.pdf](03_Arquitectura_ISA-95/D03_Piramide_ISA95.pdf) | Pirámide ISA-95 con los equipos y sistemas de cada nivel |
 | [D04_Secuencia_Orden.pdf](03_Arquitectura_ISA-95/D04_Secuencia_Orden.pdf) | Recorrido de una orden de producción del ERP a la máquina y de vuelta |
-| [Casos_piramide.pdf](03_Arquitectura_ISA-95/Casos_piramide.pdf) | Casos de decisión a través de la pirámide |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
