@@ -1,0 +1,628 @@
+[
+ {
+  "id": "pc2mqtttab000001",
+  "type": "tab",
+  "label": "PC2 · Enlace MQTT con la línea",
+  "disabled": false,
+  "info": "Cada pieza de NX (robot/start) dispara un ciclo del robot (diMarchaCelda true hasta doEnPuntoFin); el SCADA habilita o deshabilita la celda (robot/cmd) y publica el estado del robot (robot/estado) y el fin de ciclo (robot/done). Usa el endpoint OPC UA \"ABB Gateway\" existente."
+ },
+ {
+  "id": "pc2brk0000000001",
+  "type": "mqtt-broker",
+  "name": "HiveMQ público",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "pc2in00000000002",
+  "type": "mqtt in",
+  "z": "pc2mqtttab000001",
+  "name": "robot/start (pieza de NX)",
+  "topic": "integramotion5/robot/start",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "pc2brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 60,
+  "wires": [
+   [
+    "pc2ctl0000000001",
+    "pc2dbg0000000003"
+   ]
+  ]
+ },
+ {
+  "id": "pc2dbg0000000003",
+  "type": "debug",
+  "z": "pc2mqtttab000001",
+  "name": "Pieza de NX recibida",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 400,
+  "y": 20,
+  "wires": []
+ },
+ {
+  "id": "pc2in00000000001",
+  "type": "mqtt in",
+  "z": "pc2mqtttab000001",
+  "name": "robot/cmd (SCADA)",
+  "topic": "integramotion5/robot/cmd",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "pc2brk0000000001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 120,
+  "wires": [
+   [
+    "pc2ctl0000000001",
+    "pc2dbg0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2dbg0000000001",
+  "type": "debug",
+  "z": "pc2mqtttab000001",
+  "name": "Orden del SCADA",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 400,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "pc2ctl0000000001",
+  "type": "function",
+  "z": "pc2mqtttab000001",
+  "name": "Control de la celda (pieza a pieza)",
+  "func": "// CONTROL DE LA CELDA, pieza a pieza.\n// - robot/start (la celda de NX inicia la carga de una pieza): pone diMarchaCelda = true.\n// - Fin de ciclo (doEnPuntoFin pasa a true): pone diMarchaCelda = false, así el WHILE del RAPID\n//   termina el ciclo actual y espera la siguiente pieza.\n// - Respaldo: si no llega el fin de ciclo en MAX_S segundos, se suelta la marcha igual.\n// - robot/cmd desde el SCADA: STOP deshabilita la celda (no atiende piezas); START la habilita.\nconst MAX_S = 10;\nconst T = String(msg.topic || '');\nconst ESC = v => { flow.set('marcha', v); return { topic: 'ns=3;s=LAPTOP-B2ID6EDP_IRB360_3_1130_4D_WDS/IO_System/IO_Signals/diMarchaCelda;datatype=Boolean', payload: v }; };\nlet habil = flow.get('habilitado'); if (habil === undefined) habil = true;\nif (T.endsWith('/robot/cmd')) {\n    const c = String(msg.payload).trim().toLowerCase();\n    if (c !== 'start' && c !== 'stop') return null;\n    flow.set('habilitado', c === 'start');\n    node.status({ fill: c === 'start' ? 'green' : 'grey', shape: 'dot', text: c === 'start' ? 'Habilitada' : 'Deshabilitada' });\n    return c === 'stop' ? ESC(false) : null;\n}\nif (T.endsWith('/robot/start')) {\n    if (!habil || flow.get('marcha')) return null;\n    const id = Date.now(); context.set('ciclo', id);\n    setTimeout(() => { if (context.get('ciclo') === id && flow.get('marcha')) node.send(ESC(false)); }, MAX_S * 1000);\n    node.status({ fill: 'blue', shape: 'dot', text: 'Ciclo pieza ' + ((msg.payload && msg.payload.pieza) || '') });\n    return ESC(true);\n}\nif (T === 'fin') { context.set('ciclo', 0); node.status({ fill: 'green', shape: 'ring', text: 'Esperando pieza' }); return flow.get('marcha') ? ESC(false) : null; }\nreturn null;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 90,
+  "wires": [
+   [
+    "pc2opw0000000001",
+    "pc2dbg0000000004"
+   ]
+  ]
+ },
+ {
+  "id": "pc2dbg0000000004",
+  "type": "debug",
+  "z": "pc2mqtttab000001",
+  "name": "Escritura diMarchaCelda",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 700,
+  "y": 40,
+  "wires": []
+ },
+ {
+  "id": "pc2opw0000000001",
+  "type": "OpcUa-Client",
+  "z": "pc2mqtttab000001",
+  "endpoint": "a0fc230b5549820a",
+  "action": "write",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 10,
+  "timeUnit": "ms",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": false,
+  "name": "Escribir diMarchaCelda",
+  "applicationName": "",
+  "applicationUri": "",
+  "x": 700,
+  "y": 90,
+  "wires": [
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "pc2man0000000001",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Activar celda (manual)",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "integramotion5/robot/cmd",
+  "payload": "start",
+  "payloadType": "str",
+  "x": 160,
+  "y": 400,
+  "wires": [
+   [
+    "pc2ctl0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2man0000000002",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Detener celda (manual)",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "integramotion5/robot/cmd",
+  "payload": "stop",
+  "payloadType": "str",
+  "x": 160,
+  "y": 440,
+  "wires": [
+   [
+    "pc2ctl0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2man0000000003",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Desbloqueo celda",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "ns=3;s=LAPTOP-B2ID6EDP_IRB360_3_1130_4D_WDS/IO_System/IO_Signals/DI_DesbloqueoCelda;datatype=Boolean",
+  "payload": "",
+  "payloadType": "date",
+  "x": 150,
+  "y": 500,
+  "wires": [
+   [
+    "pc2trg0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2man0000000004",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Reanudar",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "ns=3;s=LAPTOP-B2ID6EDP_IRB360_3_1130_4D_WDS/IO_System/IO_Signals/diReanudarRapid;datatype=Boolean",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 540,
+  "wires": [
+   [
+    "pc2trg0000000002"
+   ]
+  ]
+ },
+ {
+  "id": "pc2trg0000000001",
+  "type": "trigger",
+  "z": "pc2mqtttab000001",
+  "name": "Pulso 1 s",
+  "op1": "true",
+  "op2": "false",
+  "op1type": "bool",
+  "op2type": "bool",
+  "duration": "1",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 360,
+  "y": 500,
+  "wires": [
+   [
+    "pc2opw0000000002"
+   ]
+  ]
+ },
+ {
+  "id": "pc2trg0000000002",
+  "type": "trigger",
+  "z": "pc2mqtttab000001",
+  "name": "Pulso 1 s",
+  "op1": "true",
+  "op2": "false",
+  "op1type": "bool",
+  "op2type": "bool",
+  "duration": "1",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 360,
+  "y": 540,
+  "wires": [
+   [
+    "pc2opw0000000002"
+   ]
+  ]
+ },
+ {
+  "id": "pc2opw0000000002",
+  "type": "OpcUa-Client",
+  "z": "pc2mqtttab000001",
+  "endpoint": "a0fc230b5549820a",
+  "action": "write",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 10,
+  "timeUnit": "ms",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": false,
+  "name": "Escribir rearme",
+  "applicationName": "",
+  "applicationUri": "",
+  "x": 580,
+  "y": 520,
+  "wires": [
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "pc2cmt0000000002",
+  "type": "comment",
+  "z": "pc2mqtttab000001",
+  "name": "Rearme tras abrir la puerta: Detener celda → Desbloqueo → Reanudar → Activar celda",
+  "info": "",
+  "x": 300,
+  "y": 360,
+  "wires": []
+ },
+ {
+  "id": "pc2ij00000000001",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Suscribir puerta",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "8",
+  "topic": "ns=3;s=LAPTOP-B2ID6EDP_IRB360_3_1130_4D_WDS/IO_System/IO_Signals/diPuertaAbierta",
+  "payload": "",
+  "payloadType": "date",
+  "x": 160,
+  "y": 200,
+  "wires": [
+   [
+    "pc2ops0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2ij00000000002",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Suscribir punto fin",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "8",
+  "topic": "ns=3;s=LAPTOP-B2ID6EDP_IRB360_3_1130_4D_WDS/IO_System/IO_Signals/doEnPuntoFin",
+  "payload": "",
+  "payloadType": "date",
+  "x": 160,
+  "y": 260,
+  "wires": [
+   [
+    "pc2ops0000000002"
+   ]
+  ]
+ },
+ {
+  "id": "pc2ops0000000001",
+  "type": "OpcUa-Client",
+  "z": "pc2mqtttab000001",
+  "endpoint": "a0fc230b5549820a",
+  "action": "subscribe",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 10,
+  "timeUnit": "ms",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": false,
+  "name": "Leer diPuertaAbierta",
+  "applicationName": "",
+  "applicationUri": "",
+  "x": 400,
+  "y": 200,
+  "wires": [
+   [
+    "pc2est0000000001"
+   ],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "pc2ops0000000002",
+  "type": "OpcUa-Client",
+  "z": "pc2mqtttab000001",
+  "endpoint": "a0fc230b5549820a",
+  "action": "subscribe",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 10,
+  "timeUnit": "ms",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": false,
+  "name": "Leer doEnPuntoFin",
+  "applicationName": "",
+  "applicationUri": "",
+  "x": 400,
+  "y": 260,
+  "wires": [
+   [
+    "pc2est0000000001"
+   ],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "pc2tick000000001",
+  "type": "inject",
+  "z": "pc2mqtttab000001",
+  "name": "Cada 2 s",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "2",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "3",
+  "topic": "tick",
+  "x": 410,
+  "y": 320,
+  "wires": [
+   [
+    "pc2est0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2est0000000001",
+  "type": "function",
+  "z": "pc2mqtttab000001",
+  "name": "Estado del robot",
+  "func": "// Junta las señales del robot leídas por OPC UA y publica el estado completo\nconst n = String(msg.topic || '');\nlet s = context.get('s') || { Puerta_Abierta: false, En_Punto_Fin: false };\nif (n.includes('diPuertaAbierta')) s.Puerta_Abierta = !!msg.payload;\nif (n.includes('doEnPuntoFin')) s.En_Punto_Fin = !!msg.payload;\nconst prevFin = context.get('fin') || false;\ncontext.set('fin', s.En_Punto_Fin);\ncontext.set('s', s);\nconst hab = flow.get('habilitado');\nconst estado = { payload: Object.assign({}, s, { Marcha: !!flow.get('marcha'), Habilitado: hab === undefined ? true : !!hab, ts: Date.now() }) };\n// robot/done: el robot terminó de dejar la pieza (flanco de doEnPuntoFin)\nconst done = (s.En_Punto_Fin && !prevFin) ? { topic: 'fin', payload: { ts: Date.now() } } : null;\nreturn [estado, done];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 630,
+  "y": 230,
+  "wires": [
+   [
+    "pc2oest000000001",
+    "pc2dbg0000000002"
+   ],
+   [
+    "pc2odone00000001",
+    "pc2ctl0000000001"
+   ]
+  ]
+ },
+ {
+  "id": "pc2oest000000001",
+  "type": "mqtt out",
+  "z": "pc2mqtttab000001",
+  "name": "robot/estado",
+  "topic": "integramotion5/robot/estado",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc2brk0000000001",
+  "x": 860,
+  "y": 210,
+  "wires": []
+ },
+ {
+  "id": "pc2odone00000001",
+  "type": "mqtt out",
+  "z": "pc2mqtttab000001",
+  "name": "robot/done",
+  "topic": "integramotion5/robot/done",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pc2brk0000000001",
+  "x": 850,
+  "y": 260,
+  "wires": []
+ },
+ {
+  "id": "pc2dbg0000000002",
+  "type": "debug",
+  "z": "pc2mqtttab000001",
+  "name": "Estado publicado",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 860,
+  "y": 160,
+  "wires": []
+ }
+]
