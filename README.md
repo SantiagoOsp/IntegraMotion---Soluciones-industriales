@@ -8,7 +8,6 @@
 
 <p align="center">
 <a href="https://santiagoosp.github.io/integramotion-web">Página web</a> ·
-<a href="#">Video de sustentación (por agregar)</a> ·
 <a href="#contenido">Contenido</a>
 </p>
 
@@ -54,7 +53,6 @@
 7. [Celda robotizada R-01](#7--celda-robotizada-r-01)
 8. [Simulación en Tecnomatix Plant Simulation](#8--simulación-en-tecnomatix-plant-simulation)
 9. [Gestión y finanzas](#9--gestión-y-finanzas)
-10. [Evidencias y presentación](#10--evidencias-y-presentación)
 
 Cada sección resume un módulo del proyecto y enlaza su material de apoyo (PDF, modelos y archivos fuente), que está en la carpeta del mismo número.
 
@@ -289,13 +287,6 @@ La línea automatizada es la de quesos: **Q1 campesino**, **Q2 doble crema** y *
 | **Total** | **7 lotes** | **21.000 L** |
 
 En la demostración, el SCADA envía al PLC la receta, el número de lote, la cantidad y el peso mínimo; el PLC cuenta el lote y vacía la línea al terminarlo (ver la sección 4).
-
-**Material de apoyo**
-
-| Archivo | Contenido |
-|---|---|
-| [PID_planta_y_queseria.pdf](02_Proceso_e_ISA-88/PID_planta_y_queseria.pdf) | P&ID de la planta y de la quesería (ISA-5.1) |
-| [PID_queseria_Plant3D.pdf](02_Proceso_e_ISA-88/PID_queseria_Plant3D.pdf) | P&ID de las tinas en AutoCAD Plant 3D |
 
 <details>
 <summary><b>Ver el detalle técnico: planta, distribución, ISA-88 (modelo físico, procedimental, recetas, condiciones, fases) e instrumentación</b></summary>
@@ -597,6 +588,8 @@ sequenceDiagram
   MES-->>ERP: Producción por lote y consumos
 ```
 
+<p align="center"><img src="assets/arquitectura_comunicaciones.png" alt="Arquitectura de comunicaciones" width="80%"></p>
+
 **Comunicaciones de la demostración.**
 
 | Enlace | Protocolo |
@@ -615,7 +608,6 @@ sequenceDiagram
 | [D03_Piramide_ISA95.pdf](03_Arquitectura_ISA-95/D03_Piramide_ISA95.pdf) | Pirámide ISA-95 con los equipos y sistemas de cada nivel |
 | [D04_Secuencia_Orden.pdf](03_Arquitectura_ISA-95/D04_Secuencia_Orden.pdf) | Recorrido de una orden de producción del ERP a la máquina y de vuelta |
 | [Casos_piramide.pdf](03_Arquitectura_ISA-95/Casos_piramide.pdf) | Casos de decisión a través de la pirámide |
-| [07_Arquitectura_y_Conclusiones_Reto.pdf](03_Arquitectura_ISA-95/07_Arquitectura_y_Conclusiones_Reto.pdf) | Arquitectura final y conclusiones del reto |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
@@ -671,14 +663,10 @@ flowchart TB
 
 | Archivo | Contenido |
 |---|---|
-| [Grafcet_completo_coordinacion_y_niveles.pdf](04_Grafcet_y_Ladder/Grafcet_completo_coordinacion_y_niveles.pdf) | Grafcet de coordinación, nivel 1 (funcional), nivel 2 (tecnológico) y paso a Ladder |
+| [Grafcet_Coordinacion.pdf](04_Grafcet_y_Ladder/Grafcet_Coordinacion.pdf) | Grafcet de coordinación de la línea |
 | [D08_Grafcet_Funcional.pdf](04_Grafcet_y_Ladder/D08_Grafcet_Funcional.pdf) | Grafcet funcional de las tres estaciones |
 | [D09_Grafcet_Tecnologico.pdf](04_Grafcet_y_Ladder/D09_Grafcet_Tecnologico.pdf) | Grafcet tecnológico con los tags del PLC |
 | [IM_Tramo.ACD](04_Grafcet_y_Ladder/IM_Tramo.ACD) | Proyecto de Studio 5000 |
-| [05_Programa_Tramo_Completo.pdf](04_Grafcet_y_Ladder/05_Programa_Tramo_Completo.pdf) | Programa peldaño por peldaño, tags y prueba |
-| [08_Recetas_y_Lotes_PLC.pdf](04_Grafcet_y_Ladder/08_Recetas_y_Lotes_PLC.pdf) | Recetas y lotes en el PLC |
-| [09_Peldanos_Antes_y_Despues.pdf](04_Grafcet_y_Ladder/09_Peldanos_Antes_y_Despues.pdf) | Cambios de peldaños al agregar recetas y lotes |
-| [04_Logica_Grafcet_Ladder_E18.pdf](04_Grafcet_y_Ladder/04_Logica_Grafcet_Ladder_E18.pdf) | Primera prueba: Grafcet y Ladder de la inspección E18 |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
@@ -703,10 +691,7 @@ Las señales son de tipo entero en NX (RSLinx las entrega como Int) y BOOL en el
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| [modelo](05_Gemelo_digital_NX/modelo) | Ensamble del tramo y piezas en NX; `Tramo_MCD.prt` es el modelo con física y señales |
-| [piezas_inventor](05_Gemelo_digital_NX/piezas_inventor) | Piezas fuente en Autodesk Inventor |
-| [03_Propuesta_Gemelo_Digital_NX.pdf](05_Gemelo_digital_NX/03_Propuesta_Gemelo_Digital_NX.pdf) | Propuesta del gemelo, equipos modelados y señales |
-| [02_Guia_NX_Prueba_Banda_Sensor_Cilindro.pdf](05_Gemelo_digital_NX/02_Guia_NX_Prueba_Banda_Sensor_Cilindro.pdf) | Primera prueba: banda, sensor y cilindro conectados al PLC |
+| [modelo](05_Gemelo_digital_NX/modelo) | Ensamble y piezas en NX; `Tramo_MCD.prt` es el modelo con física y señales |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
@@ -716,7 +701,7 @@ Las señales son de tipo entero en NX (RSLinx las entrega como Int) y BOOL en el
 
 <sub>Carpeta: [06_SCADA_MES_NodeRED](06_SCADA_MES_NodeRED)</sub>
 
-Tres flujos de Node-RED, uno por portátil, comunicados por MQTT (broker público, tópicos `integramotion5/...`).
+Tres flujos de Node-RED, uno por portátil, comunicados por MQTT.
 
 | Flujo | Equipo | Función |
 |---|---|---|
@@ -724,15 +709,22 @@ Tres flujos de Node-RED, uno por portátil, comunicados por MQTT (broker públic
 | [IntegraMotion_PC2.json](06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC2.json) | PC 2 | Enlace con RobotStudio por OPC UA: arranque del robot, puerta de la celda y rearme |
 | [IntegraMotion_PC3_v3_ISA101.json](06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC3_v3_ISA101.json) | PC 3 | SCADA bajo ISA-101 y MES ligero: recetas y lotes, órdenes del ERP, alarmas por prioridad, tendencias, históricos, OEE de E16, fallas, mantenimiento por horas y correos automáticos |
 
+**Tópicos MQTT** (broker `broker.hivemq.com:1883`)
+
+| Tópico | Publica | Recibe | Contenido |
+|---|---|---|---|
+| `integramotion5/linea/estado` | PC 1 | PC 3 | Tags del PLC: etapas, sensores, salidas y contadores |
+| `integramotion5/linea/inspeccion` | PC 1 | PC 3 | Resultado de cada pieza en E18: peso, resultado y causa |
+| `integramotion5/linea/cmd` | PC 3 | PC 1 | Órdenes a la línea: `start`, `stop`, `reject` |
+| `integramotion5/linea/receta` | PC 3 | PC 1 | Receta, lote, cantidad y peso mínimo |
+| `integramotion5/robot/start` | PC 1 | PC 2 | Inicio de un ciclo de carga del robot |
+| `integramotion5/robot/done` | PC 2 | PC 1, PC 3 | Fin del ciclo del robot |
+| `integramotion5/robot/estado` | PC 2 | PC 1, PC 3 | Estado del robot y de la puerta de la celda |
+| `integramotion5/robot/cmd` | PC 3 | PC 2 | Órdenes al robot: arranque y rearme |
+
 Para usar los correos hay que configurar la cuenta SMTP en el nodo *Correo* del PC 3.
 
-**Material de apoyo**
-
-| Archivo | Contenido |
-|---|---|
-| [06_NodeRED_Pasarela_y_SCADA.pdf](06_SCADA_MES_NodeRED/06_NodeRED_Pasarela_y_SCADA.pdf) | Arquitectura, tópicos MQTT, instalación y cálculo del OEE |
-
-Las capturas de la prueba final están en [capturas](06_SCADA_MES_NodeRED/capturas): lotes y órdenes, estado de la línea, tendencias y OEE, alarmas, bloqueo por mantenimiento y el correo de cierre de turno.
+**Capturas** de la prueba final en [capturas](06_SCADA_MES_NodeRED/capturas): lotes y órdenes, estado de la línea, tendencias y OEE, alarmas, bloqueo por mantenimiento y el correo de cierre de turno.
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
@@ -760,8 +752,6 @@ Se compararon cuatro robots delta (ABB IRB 360, FANUC, KUKA KR 3 D1200 HM y Yask
 | Archivo | Contenido |
 |---|---|
 | [14_Seleccion_Robot_R01.pdf](07_Celda_robotizada/14_Seleccion_Robot_R01.pdf) | Comparación y selección del robot |
-| [10_Celda_Robotizada_Layout_y_Seguridad.pdf](07_Celda_robotizada/10_Celda_Robotizada_Layout_y_Seguridad.pdf) | Layout de la celda, zonas y elementos de seguridad |
-| [15_Analisis_Riesgos_Celda_R01.pdf](07_Celda_robotizada/15_Analisis_Riesgos_Celda_R01.pdf) | Análisis de riesgos de la celda |
 | [APM.rspag.zip](07_Celda_robotizada/APM.rspag.zip) | Estación de RobotStudio (Pack and Go) con el IRB 360 y su controlador virtual. Se abre en RobotStudio con *Unpack and Work* |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
@@ -779,7 +769,6 @@ La línea de quesos se simuló a 37.000 L/día en dos escenarios con la misma de
 | Archivo | Contenido |
 |---|---|
 | [19_Resultados_Tecnomatix_37000L.pdf](08_Simulacion_Tecnomatix/19_Resultados_Tecnomatix_37000L.pdf) | Resultados de la simulación: throughput, takt, OEE y MLT |
-| [11_Base_Tecnomatix_37000L.pdf](08_Simulacion_Tecnomatix/11_Base_Tecnomatix_37000L.pdf) | Datos base del modelo |
 | [SimulacionAPMJ.spp](08_Simulacion_Tecnomatix/SimulacionAPMJ.spp) | Modelo de Plant Simulation con los escenarios antes y después |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
@@ -822,32 +811,11 @@ gantt
 | [D02_Cronograma_Gantt.pdf](09_Gestion_y_finanzas/D02_Cronograma_Gantt.pdf) | Cronograma por fases con compuertas |
 | [Presupuesto_IntegraMotion_37k.xlsx](09_Gestion_y_finanzas/Presupuesto_IntegraMotion_37k.xlsx) | Presupuesto por áreas y equipos |
 | [Modelo_Financiero_IntegraMotion_37k.xlsx](09_Gestion_y_finanzas/Modelo_Financiero_IntegraMotion_37k.xlsx) | Modelo financiero a 10 años |
-| [20_Modelo_Financiero_37000L.pdf](09_Gestion_y_finanzas/20_Modelo_Financiero_37000L.pdf) | Explicación del modelo financiero y sensibilidades |
-| [17_Como_se_calcula_el_precio.pdf](09_Gestion_y_finanzas/17_Como_se_calcula_el_precio.pdf) | Cómo se calcula el precio de la oferta |
 | [16_Oferta_Comercial_IntegraMotion.pdf](09_Gestion_y_finanzas/16_Oferta_Comercial_IntegraMotion.pdf) | Oferta comercial |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
 
 ---
-
-## 10 · Evidencias y presentación
-
-<sub>Carpeta: [10_Evidencias_y_presentacion](10_Evidencias_y_presentacion)</sub>
-
-**Material de apoyo**
-
-| Archivo o carpeta | Contenido |
-|---|---|
-| [PC1_PLC_NX_NodeRED](10_Evidencias_y_presentacion/PC1_PLC_NX_NodeRED) | Capturas del PC 1: Emulate, RSLinx, Studio 5000 en línea, Node-RED, SCADA y gemelo en NX |
-| [11_NX_tramo_salida.png](10_Evidencias_y_presentacion/11_NX_tramo_salida.png) | Vista del gemelo del tramo de salida |
-| [22_Diapositivas_Video.pdf](10_Evidencias_y_presentacion/22_Diapositivas_Video.pdf) | Diapositivas de la sustentación |
-| [00_Glosario.pdf](10_Evidencias_y_presentacion/00_Glosario.pdf) | Glosario de términos del proyecto |
-
-Las capturas del SCADA y del MES están en [06_SCADA_MES_NodeRED/capturas](06_SCADA_MES_NodeRED/capturas).
-
-**Video de sustentación:** *(enlace de YouTube por agregar)*
-
-<p align="right"><a href="#contenido">Volver al contenido</a></p>
 
 ## Equipo
 
