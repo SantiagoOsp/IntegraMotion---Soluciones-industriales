@@ -373,6 +373,8 @@ Los equipos de recepción, silos, tratamiento inicial y servicios se coordinan c
 
 </details>
 
+**Material complementario:** [P&ID simplificado de la tina TQ-301](02_Proceso_e_ISA-88/PID_TQ301_simplificado.pdf) (ISA-5.1). Muestra cómo entra la leche desde el pasteurizador (P-301, FT-301, XV-301), cómo se protege el nivel (LT-301, LSHH-301) y el lazo de temperatura de la camisa (TT-301, TIC-301, TV-301).
+
 ##### 3. Aplicación de ISA-88
 
 ###### 3.1 Modelo físico
