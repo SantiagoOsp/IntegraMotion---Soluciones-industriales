@@ -721,6 +721,7 @@ Se compararon cuatro robots delta (ABB IRB 360, FANUC, KUKA KR 3 D1200 HM y Yask
 | Archivo | Contenido |
 |---|---|
 | [14_Seleccion_Robot_R01.pdf](07_Celda_robotizada/14_Seleccion_Robot_R01.pdf) | Comparación y selección del robot |
+| [Plano_Celda_R01.pdf](07_Celda_robotizada/Plano_Celda_R01.pdf) | Plano en planta de la celda (6.400 mm): robot IRB 360 sobre las bandas de entrada y salida, controlador ABB, panel de mando, frente de operación y funciones de seguridad FS-01 a FS-04 |
 | [APM.rspag.zip](07_Celda_robotizada/APM.rspag.zip) | Estación de RobotStudio (Pack and Go) con el IRB 360 y su controlador virtual. Se abre en RobotStudio con *Unpack and Work* |
 
 <p align="right"><a href="#contenido">Volver al contenido</a></p>
