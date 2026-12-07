@@ -7,6 +7,7 @@
 <p align="center">Proyecto integrador · Automatización de Procesos de Manufactura · Universidad Nacional de Colombia · 2026-2 · Equipo 5</p>
 
 <p align="center">
+<a href="https://youtu.be/Uxd5cF_pPRo"><b>Video del proyecto</b></a> ·
 <a href="https://santiagoosp.github.io/integramotion-web">Página web</a> ·
 <a href="#contenido">Contenido</a>
 </p>
