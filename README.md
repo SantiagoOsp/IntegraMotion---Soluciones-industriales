@@ -255,14 +255,14 @@ La quesería gana aunque todos los criterios pesen lo mismo. Solo pierde en bene
 
 <sub>Carpeta: [02_Proceso_e_ISA-88](02_Proceso_e_ISA-88)</sub>
 
-La línea automatizada es la de quesos: **Q1 campesino**, **Q2 doble crema** y **Q3 mozzarella**. Con 37.000 L/día en la planta, la quesería procesa **21.000 L/día en 7 lotes repartidos en 3 tinas**, y produce 3.283 piezas de Q1, 1.652 piezas de Q2 y 54 bloques de Q3 al día.
+La línea automatizada es la de quesos: **Q1 campesino**, **Q2 doble crema** y **Q3 mozzarella**. Con 37.000 L/día en la planta, la quesería procesa **21.000 L/día en 6 lotes repartidos en 3 tinas**, y produce 3.283 piezas de Q1, 1.652 piezas de Q2 y 54 bloques de Q3 al día.
 
 | Tina | Lotes al día | Leche |
 |---|---|---:|
 | TQ-301 | 2 lotes de Q1 campesino de 4.500 L | 9.000 L |
 | TQ-302 | 2 lotes de Q2 doble crema de 3.000 L (base y cadena) | 6.000 L |
 | TQ-303 | 1 lote de Q3 mozzarella de 1.500 L y, en la tarde, el tercer lote de Q1 de 4.500 L | 6.000 L |
-| **Total** | **7 lotes** | **21.000 L** |
+| **Total** | **6 lotes** | **21.000 L** |
 
 En la demostración, el SCADA envía al PLC la receta, el número de lote, la cantidad y el peso mínimo; el PLC cuenta el lote y vacía la línea al terminarlo (ver la sección 4).
 
